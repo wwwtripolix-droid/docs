@@ -1,0 +1,18 @@
+{
+  "name": "قارئ الجوازات DOCS",
+  "short_name": "قارئ الجوازات",
+  "description": "قراءة جوازات السفر وتحويلها إلى أوامر DOCS لأماديوس وفيديكوم",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a2540",
+  "theme_color": "#0a2540",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
