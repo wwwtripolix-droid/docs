@@ -1,6 +1,9 @@
 /* Offline support: keeps the reader working without internet after the first visit. */
-const CACHE = 'pdocs-v2';
-const CORE = ['./', './index.html', './ocr.js', './mrz.traineddata', './manifest.webmanifest', './icon-192.png', './icon-512.png', './pdf.min.js', './pdf.worker.min.js'];
+const CACHE = 'pdocs-v3';
+const CORE = ['./', './index.html', './ocr.js', './mrz.traineddata', './manifest.webmanifest', './icon-192.png', './icon-512.png', './pdf.min.js', './pdf.worker.min.js', './style.css',
+  './fonts/plex-arabic-ar-400.woff2', './fonts/plex-arabic-ar-600.woff2', './fonts/plex-arabic-ar-700.woff2',
+  './fonts/plex-arabic-la-400.woff2', './fonts/plex-arabic-la-600.woff2', './fonts/plex-arabic-la-700.woff2',
+  './fonts/plex-mono-400.woff2', './fonts/plex-mono-600.woff2'];
 
 function simd() {
   try { return WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11])); }
