@@ -1,5 +1,5 @@
 /* Offline support: keeps the reader working without internet after the first visit. */
-const CACHE = 'pdocs-v3';
+const CACHE = 'pdocs-v4';
 const CORE = ['./', './index.html', './ocr.js', './mrz.traineddata', './manifest.webmanifest', './icon-192.png', './icon-512.png', './pdf.min.js', './pdf.worker.min.js', './style.css',
   './fonts/plex-arabic-ar-400.woff2', './fonts/plex-arabic-ar-600.woff2', './fonts/plex-arabic-ar-700.woff2',
   './fonts/plex-arabic-la-400.woff2', './fonts/plex-arabic-la-600.woff2', './fonts/plex-arabic-la-700.woff2',

@@ -31,7 +31,10 @@
 <div class="ph"><h2 id="inT">إدخال الجوازات</h2><p>صورة، PDF، كاميرا أو جهاز قارئ</p></div>
 <button id="scanBtn" class="pick main" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 14h10M7 17h10"/></svg>امسح الجواز بالكاميرا</button>
 <label class="pick main" id="capL" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>صوّر الجواز<input type="file" id="cap" accept="image/*" capture="environment"></label>
-<label class="pick alt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span id="galT">اختر صوراً أو ملفات PDF</span><input type="file" id="gal" accept="image/*,application/pdf,.pdf" multiple></label>
+<div class="pair">
+<label class="pick alt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg><span id="galT">اختر صوراً</span><input type="file" id="gal" accept="image/*" multiple></label>
+<label class="pick alt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span id="pdfT">ملفات PDF</span><input type="file" id="pdf" accept="application/pdf,.pdf" multiple></label>
+</div>
 <img id="th" class="thumb" alt="صورة الجواز" hidden>
 <p id="st" class="st" role="status" aria-live="polite">جارٍ تجهيز القارئ…</p>
 <div id="bp" class="bp" hidden>
@@ -41,7 +44,7 @@
 <div class="bpa"><button id="bpgo" type="button" hidden>عرض قائمة الركاب</button><button id="bpx" type="button" hidden>إخفاء</button></div>
 </div>
 <ul class="ways" id="hint">
-<li><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></b><span>اختر عدة صور أو ملفات PDF معاً، وكل جواز يُعثر عليه يُضاف إلى قائمة الركاب، حتى لو كان في الصفحة أكثر من جواز.</span></li>
+<li><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></b><span>يمكنك تحديد عدة صور أو عدة ملفات PDF مرة واحدة، وكل جواز يُعثر عليه يُضاف إلى قائمة الركاب، حتى لو كان في الصفحة أكثر من جواز.</span></li>
 <li><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></b><span>جهاز قارئ الجوازات: مرّر الجواز في أي وقت وتُملأ البطاقة تلقائياً.</span></li>
 <li><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></b><span>أرقام التحقق في الجواز تُراجع تلقائياً، والعلامة ✓ تعني أن القراءة مطابقة.</span></li>
 </ul>
@@ -95,7 +98,7 @@
 <ol id="list"></ol>
 <p class="note"></p>
 <details class="about"><summary>حول التطبيق</summary>
-<p>قارئ الجوازات DOCS — الإصدار 1.2. يستخدم محرك Tesseract للتعرف على النصوص (رخصة Apache 2.0)، ونموذج MRZ من Doubango Telecom (رخصة BSD 3-Clause، حقوق النشر © 2019 DoubangoTelecom)، ومكتبة PDF.js من Mozilla (رخصة Apache 2.0)، وخط IBM Plex (رخصة SIL Open Font License).</p>
+<p>قارئ الجوازات DOCS — الإصدار 1.3. يستخدم محرك Tesseract للتعرف على النصوص (رخصة Apache 2.0)، ونموذج MRZ من Doubango Telecom (رخصة BSD 3-Clause، حقوق النشر © 2019 DoubangoTelecom)، ومكتبة PDF.js من Mozilla (رخصة Apache 2.0)، وخط IBM Plex (رخصة SIL Open Font License).</p>
 </details>
 </section>
 </div>
@@ -511,6 +514,7 @@ function batchFromText(list){
   const msg=`أُضيف ${people(added)} إلى القائمة${dups?`، ${dups} مكرر`:''}.`;bp.title(msg);bp.done();st(msg,added?'ok':'bad');
 }
 $('gal').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';processFiles(f)});
+$('pdf').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';processFiles(f)});
 $('cap').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';processFiles(f)});
 document.addEventListener('dragover',e=>{e.preventDefault()});
 document.addEventListener('drop',e=>{e.preventDefault();const f=[...(e.dataTransfer&&e.dataTransfer.files||[])].filter(x=>isImg(x)||isPdf(x));if(f.length)processFiles(f)});
@@ -619,7 +623,7 @@ async function loop(){
 if(CLAUDE){$('scanBtn').hidden=true;$('capL').hidden=false}
 if(PC){
   $('lead').textContent='امسح الجواز بكاميرا الكمبيوتر أو السكانر أو جهاز قارئ الجوازات، أو افتح عدة صور وملفات PDF مرة واحدة، ثم انسخ أوامر DOCS لأماديوس أو فيديكوم.';
-  $('galT').textContent='فتح صور أو ملفات PDF (سكانر أو ملفات)';
+  $('galT').textContent='فتح صور';
   $('scanBtn').lastChild.textContent='امسح بكاميرا الكمبيوتر';
   $('hint').querySelector('li span').textContent='افتح عدة صور أو ملفات PDF معاً، أو اسحبها إلى النافذة، أو الصقها بـ Ctrl+V، وكل جواز يُعثر عليه يُضاف إلى قائمة الركاب.';
 }
