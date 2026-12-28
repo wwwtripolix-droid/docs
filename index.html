@@ -4,84 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>قارئ الجوازات DOCS</title>
-<meta name="description" content="قراءة جوازات السفر بالكاميرا أو الصور أو جهاز القارئ، وتحويلها إلى أوامر DOCS لأماديوس وفيديكوم. القراءة تتم على جهازك.">
-<meta name="theme-color" content="#0a2540">
+<meta name="claude:search" content="أداة تقرأ جوازات السفر من الكاميرا أو من صور وملفات PDF أو من جهاز قارئ الجوازات، وتحوّلها إلى أوامر SSR DOCS لأماديوس وفيديكوم. تقرأ عدة جوازات مرة واحدة وتضيفها إلى قائمة ركاب بأرقام الركاب، مع نسخ الكل. واجهة داكنة بلون غرافيت ولمسات فيروزية تشبه شاشات أنظمة تشغيل الطيران وأدوات APIS.">
+<meta name="description" content="قراءة جوازات السفر بالكاميرا أو الصور أو ملفات PDF أو جهاز القارئ، وتحويلها إلى أوامر DOCS لأماديوس وفيديكوم. القراءة تتم على جهازك.">
+<meta name="theme-color" content="#0E1116">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/plex-arabic-ar-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-:root{color-scheme:dark;--bg:#0a2540;--line:#2a5a8a;--ink:#fff;--mute:#b4cbe0;--sky:#8fd3ff;--pink:#ff5c8a;--navy:#0a2540;--sans:system-ui,"Roboto","Noto Sans Arabic","Noto Naskh Arabic",sans-serif;--mono:"Roboto Mono","Droid Sans Mono",ui-monospace,monospace}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-h1,h2{margin:0;font-weight:600}
-button,input,select,textarea{font:inherit;color:inherit}
-button{min-height:44px;border:0;border-radius:12px;padding:0 18px;font-weight:600;cursor:pointer}
-:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
-code{font-family:var(--mono);overflow-wrap:anywhere;unicode-bidi:isolate}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
 </head>
 <body>
-
-<style>
-.top{padding:calc(20px + env(safe-area-inset-top)) 0 4px}
-.top h1{font-size:clamp(30px,8vw,46px);line-height:1.05;font-weight:300}
-.top p{margin:8px 0 0;color:var(--mute);max-width:62ch;font-size:15px}
-.s1{padding:16px 0 30px}
-.s1 .wrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:880px){.s1 .wrap{grid-template-columns:minmax(0,290px) minmax(0,1fr);align-items:start}}
-.scan{display:grid;gap:10px;align-content:start}
-.pick{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border-radius:14px;font-weight:600;cursor:pointer;font-size:18px;width:100%}
-.pick svg{width:26px;height:26px;flex:none}
-.pick input{position:absolute;width:1px;height:1px;opacity:0}
-.pick.main{background:var(--sky);color:var(--navy)}
-.pick.alt{border:1.5px solid var(--sky);color:var(--sky);background:transparent;font-size:16px;min-height:50px}
-.pick:focus-within{outline:2px solid var(--pink);outline-offset:2px}
-.thumb{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#081d33}
-.st{margin:0;font-size:15px;color:var(--mute);min-height:1.5em}
-.st.ok{color:var(--sky)}.st.bad{color:var(--pink)}
-.st.busy::before{content:"";display:inline-block;width:12px;height:12px;margin-inline-end:8px;border:2px solid var(--sky);border-top-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-1px}
-@keyframes sp{to{transform:rotate(360deg)}}
-.hint{margin:0;font-size:13px;color:var(--mute)}
-.card{background:linear-gradient(165deg,#14406f,#0d2d52 70%);border:1px solid var(--line);border-radius:20px;padding:16px 16px 0;overflow:hidden}
-.ch{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:12px}
-.ch strong{font-size:15px;color:var(--sky);font-weight:600}
-.chip{font-size:13px;padding:3px 12px;border-radius:99px;background:var(--sky);color:var(--navy);font-weight:600}
-.grid{display:grid;gap:12px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(min-width:620px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.f{display:grid;gap:2px}.f.w2{grid-column:span 2}
-.f span{font-size:13px;color:var(--mute)}
-.f input,.f select{width:100%;min-height:46px;background:rgba(255,255,255,.06);border:0;border-bottom:1.5px solid var(--line);border-radius:8px 8px 0 0;padding:6px 10px;font-size:17px;font-weight:600;text-transform:uppercase;direction:ltr;text-align:left}
-.f input:focus{border-bottom-color:var(--sky);background:rgba(143,211,255,.1);outline:none}
-.f select{text-transform:none}
-.f.bad input,.f.bad select{border-bottom-color:var(--pink)}
-.checks{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px}
-.checks span{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--sky);color:var(--sky)}
-.checks span.b{border-color:var(--pink);color:var(--pink)}
-.checks span.w{border-color:#ffd38f;color:#ffd38f}
-.mz{display:block;margin:0 -16px;background:#e8f0f7;color:var(--navy);padding:10px 16px 12px}
-.mz span{display:block;font-size:13px;color:#3b5a78;margin-bottom:4px}
-.mz textarea{display:block;width:100%;border:0;background:transparent;font:600 16px/1.6 var(--mono);color:var(--navy);resize:none;overflow-x:auto;text-align:left;outline:none}
-.mz textarea::placeholder{color:#7d97b0}
-</style>
 <header class="top"><div class="wrap">
-<h1>قارئ الجوازات</h1>
-<p id="lead">امسح الجواز بالكاميرا، راجع البطاقة، ثم انسخ أمر DOCS لأماديوس أو فيديكوم. يعمل بدون إنترنت.</p>
+<div class="brand">
+<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#161B22" stroke="#34404F"/><rect x="7" y="9" width="20" height="14" rx="2.5" fill="none" stroke="#19C3B1" stroke-width="1.8"/><rect x="9.5" y="11.5" width="5" height="6" rx="1" fill="#19C3B1"/><path d="M16.5 12.5h8M16.5 15.5h6" stroke="#F5F7FA" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 20.5h15" stroke="#F5F7FA" stroke-width="1.4" stroke-dasharray="1.6 1.4"/><path d="M4 25.5h26" stroke="#19C3B1" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></svg>
+<div><h1>قارئ الجوازات</h1><small>DOCS · أماديوس وفيديكوم</small></div>
+</div>
+<span id="eng" class="eng wait"><i></i><span id="engT">جارٍ تجهيز القارئ</span></span>
 </div></header>
 
-<section class="s1"><div class="wrap">
-<div class="scan">
+<div class="wrap">
+<p id="lead" class="lead">امسح الجواز بالكاميرا، أو اختر عدة صور وملفات PDF مرة واحدة، ثم انسخ أوامر DOCS لأماديوس أو فيديكوم.</p>
+
+<div class="console">
+<aside class="side">
+<section class="panel scan" aria-labelledby="inT">
+<div class="ph"><h2 id="inT">إدخال الجوازات</h2><p>صورة، PDF، كاميرا أو جهاز قارئ</p></div>
 <button id="scanBtn" class="pick main" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 14h10M7 17h10"/></svg>امسح الجواز بالكاميرا</button>
-<label class="pick alt"><span id="galT">صورة جواز من المعرض</span><input type="file" id="gal" accept="image/*"></label>
+<label class="pick main" id="capL" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>صوّر الجواز<input type="file" id="cap" accept="image/*" capture="environment"></label>
+<label class="pick alt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span id="galT">اختر صوراً أو ملفات PDF</span><input type="file" id="gal" accept="image/*,application/pdf,.pdf" multiple></label>
 <img id="th" class="thumb" alt="صورة الجواز" hidden>
 <p id="st" class="st" role="status" aria-live="polite">جارٍ تجهيز القارئ…</p>
-<p class="hint" id="hint">جهاز قارئ الجوازات يكتب سطري MRZ مباشرة: مرّر الجواز في أي وقت وستُملأ البطاقة تلقائياً.</p>
+<div id="bp" class="bp" hidden>
+<div class="bph"><strong id="bpt" role="status" aria-live="polite"></strong><button id="bstop" type="button">إيقاف</button></div>
+<div class="bar"><i id="bpbar"></i></div>
+<ol id="bpl"></ol>
+<div class="bpa"><button id="bpgo" type="button" hidden>عرض قائمة الركاب</button><button id="bpx" type="button" hidden>إخفاء</button></div>
 </div>
+<ul class="ways" id="hint">
+<li><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></b><span>اختر عدة صور أو ملفات PDF معاً، وكل جواز يُعثر عليه يُضاف إلى قائمة الركاب، حتى لو كان في الصفحة أكثر من جواز.</span></li>
+<li><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></b><span>جهاز قارئ الجوازات: مرّر الجواز في أي وقت وتُملأ البطاقة تلقائياً.</span></li>
+<li><b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg></b><span>أرقام التحقق في الجواز تُراجع تلقائياً، والعلامة ✓ تعني أن القراءة مطابقة.</span></li>
+</ul>
+</section>
+</aside>
 
-<form id="card" class="card" autocomplete="off" onsubmit="return false">
-<div class="ch"><strong>PASSPORT · جواز سفر</strong><span id="pt" class="chip">بالغ ADT</span></div>
+<div class="main">
+<form id="card" class="panel doc" autocomplete="off" onsubmit="return false" aria-label="بيانات الجواز">
+<div class="dh"><strong>PASSPORT · <span>جواز سفر</span></strong><span id="pt" class="chip">بالغ ADT</span></div>
 <div class="grid">
 <label class="f w2" id="f-sur"><span>اللقب Surname</span><input id="sur" spellcheck="false" autocapitalize="characters"></label>
 <label class="f w2" id="f-giv"><span>الاسم Given names</span><input id="giv" spellcheck="false" autocapitalize="characters"></label>
@@ -94,109 +63,72 @@ code{font-family:var(--mono);overflow-wrap:anywhere;unicode-bidi:isolate}
 </div>
 <div id="checks" class="checks"></div>
 <label class="mz"><span>منطقة MRZ — تُملأ تلقائياً، ويمكنك الكتابة أو اللصق هنا</span>
-<textarea id="mrz" dir="ltr" rows="2" wrap="off" spellcheck="false" autocapitalize="characters" placeholder="P<LBY...&#10;A12345678..."></textarea></label>
+<textarea id="mrz" dir="ltr" rows="2" wrap="off" spellcheck="false" autocapitalize="characters" placeholder="P&lt;LBYALMABROUK&lt;&lt;AHMED&lt;SALEM&lt;&lt;&lt;&lt;&lt;&lt;&#10;LY48271939LBY8802082M3105205&lt;&lt;&lt;&lt;&lt;&lt;"></textarea></label>
 </form>
-</div></section>
 
-<style>
-.s2{background:var(--sky);color:var(--navy);padding:24px 0 28px}
-.opts{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin-bottom:18px}
-.opts label{display:grid;gap:2px;font-size:13px;font-weight:600}
-.opts input[type=text],.opts input[type=number]{width:112px;min-height:46px;border:0;border-radius:10px;background:#fff;color:var(--navy);padding:6px 12px;font-size:17px;font-weight:600;text-transform:uppercase;direction:ltr;text-align:left}
-.opts .tg{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}
-.opts .tg input{width:22px;height:22px;accent-color:var(--navy)}
-.infh{flex-basis:100%;margin:0;font-size:14px;font-weight:600;color:#7a1d3a}
-.outs{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:880px){.outs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.out{background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px 16px;display:grid;gap:10px}
-.oh{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.oh h2{font-size:20px}
-.out code{display:block;direction:ltr;text-align:left;font-size:16px;line-height:1.5;background:rgba(255,255,255,.07);border-radius:10px;padding:12px;min-height:48px;user-select:all;-webkit-user-select:all}
-.cp{background:var(--pink);color:var(--navy);min-width:88px}
-.miss{margin:12px 0 0;font-size:15px;font-weight:600;color:#7a1d3a}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.acts .add{background:var(--navy);color:#fff;font-size:17px;min-height:52px;padding:0 22px;flex:1 1 220px}
-.acts .add:disabled{opacity:.45}
-.acts .nw{background:transparent;border:2px solid var(--navy);color:var(--navy);min-height:52px}
-</style>
-<section class="s2"><div class="wrap">
+<section class="panel" aria-labelledby="cmdT">
+<div class="ph"><h2 id="cmdT">أوامر DOCS</h2><p>انسخ والصق في النظام</p></div>
 <div class="opts">
 <label>رمز شركة الطيران<input id="al" type="text" value="YY" maxlength="2" autocapitalize="characters"></label>
-<label>رقم الراكب P<input id="pax" type="number" min="1" value="1" inputmode="numeric"></label>
-<label>رقم المقطع S<input id="seg" type="number" min="1" inputmode="numeric" placeholder="اختياري"></label>
+<label>رقم الراكب P<input id="pax" type="text" value="1" inputmode="numeric" maxlength="2"></label>
+<label>رقم المقطع S<input id="seg" type="text" inputmode="numeric" maxlength="2" placeholder="اختياري"></label>
 <label class="tg"><input type="checkbox" id="split">فصل الاسم الأوسط عن الاسم الأول</label>
 <p id="infh" class="infh" hidden>رضيع: اكتب في «رقم الراكب» رقم البالغ المرافق له، والجنس يُرسل MI أو FI.</p>
 </div>
 <div class="outs">
-<div class="out"><div class="oh"><h2>أماديوس</h2><button class="cp" type="button" data-c="oa">نسخ</button></div><code id="oa" dir="ltr"></code></div>
-<div class="out"><div class="oh"><h2>فيديكوم</h2><button class="cp" type="button" data-c="ov">نسخ</button></div><code id="ov" dir="ltr"></code></div>
+<div class="out"><div class="oh"><h3>أماديوس</h3><button class="cp" type="button" data-c="oa">نسخ</button></div><code id="oa" dir="ltr"></code></div>
+<div class="out"><div class="oh"><h3>فيديكوم</h3><button class="cp" type="button" data-c="ov">نسخ</button></div><code id="ov" dir="ltr"></code></div>
 </div>
 <p id="miss" class="miss" hidden></p>
 <div class="acts">
 <button id="add" class="add" type="button">أضف إلى قائمة الركاب</button>
 <button id="new" class="nw" type="button">جواز جديد</button>
 </div>
-</div></section>
+</section>
+</div>
+</div>
 
-<style>
-.s3{padding:26px 0 40px}
-.lh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.lh h2{font-size:24px}
-.lb{display:flex;flex-wrap:wrap;gap:8px}
-.lb button{background:var(--sky);color:var(--navy)}
-.lb .clr{background:transparent;border:1.5px solid var(--pink);color:var(--pink)}
-#list{list-style:none;margin:0;padding:0}
-#list li{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:8px}
-.lr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-.lr b{font-size:17px;direction:ltr}
-.tag{font-size:13px;color:var(--sky);border:1px solid var(--sky);border-radius:99px;padding:2px 10px}
-.del{margin-inline-start:auto;background:transparent;color:var(--pink);border:1px solid var(--pink);min-height:40px;padding:0 14px}
-#list code{display:block;direction:ltr;text-align:left;font-size:15px;color:#dfeaf5;background:rgba(255,255,255,.05);border-radius:8px;padding:8px 10px}
-.empty{color:var(--mute);margin:0}
-.note{margin:18px 0 0;font-size:13px;color:var(--mute)}
-details.about{margin-top:14px;font-size:13px;color:var(--mute)}
-details.about summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-</style>
-<section class="s3"><div class="wrap">
-<div class="lh"><h2>قائمة الركاب <span id="cnt"></span></h2>
+<section class="s3 panel" aria-labelledby="lsT">
+<div class="lh"><h2 id="lsT">قائمة الركاب <span id="cnt"></span></h2>
 <div class="lb" id="lb" hidden><button type="button" id="cpa">نسخ الكل · أماديوس</button><button type="button" id="cpv">نسخ الكل · فيديكوم</button><button type="button" id="shr" hidden>مشاركة</button><button type="button" id="clr" class="clr">مسح القائمة</button></div></div>
-<p id="empty" class="empty">لا يوجد ركاب بعد. امسح جوازاً ثم اضغط «أضف إلى قائمة الركاب».</p>
+<p id="empty" class="empty">لا يوجد ركاب بعد. امسح جوازاً ثم اضغط «أضف إلى قائمة الركاب»، أو اختر عدة صور أو ملفات PDF ليُضافوا تلقائياً.</p>
 <ol id="list"></ol>
-<p class="note">التطبيق لا يتصل بالإنترنت: قراءة الجواز تتم على الهاتف نفسه، ولا تُحفظ الصور ولا البيانات، وتُمسح القائمة عند إغلاق التطبيق.</p>
+<p class="note"></p>
 <details class="about"><summary>حول التطبيق</summary>
-<p>قارئ الجوازات DOCS — الإصدار 1.0. يستخدم محرك Tesseract للتعرف على النصوص (رخصة Apache 2.0) ونموذج MRZ من Doubango Telecom (رخصة BSD 3-Clause، حقوق النشر © 2019 DoubangoTelecom).</p>
+<p>قارئ الجوازات DOCS — الإصدار 1.2. يستخدم محرك Tesseract للتعرف على النصوص (رخصة Apache 2.0)، ونموذج MRZ من Doubango Telecom (رخصة BSD 3-Clause، حقوق النشر © 2019 DoubangoTelecom)، ومكتبة PDF.js من Mozilla (رخصة Apache 2.0)، وخط IBM Plex (رخصة SIL Open Font License).</p>
 </details>
-</div></section>
+</section>
+</div>
 
-<style>
-.scanner{position:fixed;inset:0;z-index:50;background:#000;display:block}
-.scanner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.frame{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(92vw,calc(70vh * 1.42));aspect-ratio:125/88;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 200vmax rgba(5,18,32,.62)}
-.band{position:absolute;left:-3px;right:-3px;bottom:-3px;height:32%;border:3px solid var(--sky);border-radius:0 0 14px 14px;background:rgba(143,211,255,.12)}
-.band{direction:ltr}.band::after{content:"<<<<<<<<";position:absolute;inset:auto 10px 8px auto;font:600 13px var(--mono);color:var(--sky);opacity:.8}
-.frame.found{border-color:var(--sky)}
-.sst{position:absolute;left:16px;right:16px;top:calc(14px + env(safe-area-inset-top));margin:0;text-align:center;font-size:17px;font-weight:600;color:#fff;text-shadow:0 1px 3px #000}
-.sbar{position:absolute;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
-.sbar button{background:rgba(10,37,64,.85);border:1.5px solid var(--sky);color:#fff;min-width:120px;min-height:52px;font-size:17px}
-.sbar .shot{background:var(--sky);color:var(--navy);border:0}
-</style>
+<footer class="ft"><div class="wrap">
+<p class="dev" dir="ltr">DEV BY : <span dir="rtl">م.عبدالبارئ قيطون</span></p>
+<p>ملاحظة: هذه أداة مجانية، والهدف منها مساعدة موظفي الحجوزات.</p>
+<p class="warn">* يرجى التحقق من النتائج قبل الإصدار.</p>
+</div></footer>
+
 <div id="scanner" class="scanner" hidden>
 <video id="vid" playsinline muted autoplay></video>
 <div id="frame" class="frame"><div class="band"></div></div>
-<p id="sst" class="sst">ضع صفحة الجواز داخل الإطار، والسطرين السفليين داخل الشريط الأزرق</p>
-<div class="sbar"><button id="torch" type="button" hidden>الفلاش</button><button id="close" type="button">إلغاء</button></div>
+<p id="sst" class="sst">ضع صفحة الجواز داخل الإطار، والسطرين السفليين داخل الشريط</p>
+<p id="sok" class="sok" hidden></p>
+<div class="sbar"><button id="cont" type="button" aria-pressed="false">مسح متتابع: لا</button><button id="torch" type="button" hidden>الفلاش</button><button id="close" type="button">إنهاء</button></div>
 </div>
+<div id="undo" class="undo" hidden><span id="ut"></span><button id="ub" type="button">تراجع</button></div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const APP=window.NativeApp||window.AndroidApp||null;
 const DESK=!!(APP&&APP.desktop);
-const WEB=!APP;
-const PC=DESK||(WEB&&window.matchMedia&&matchMedia('(pointer:fine)').matches);
+const CLAUDE=!APP&&!!(window.claude&&typeof window.claude.use==='function');
+const WEB=!APP&&!CLAUDE;
+const PC=DESK||(!APP&&!!window.matchMedia&&matchMedia('(pointer:fine)').matches);
 const MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 const TYPES={ADT:'بالغ ADT',CHD:'طفل CHD',INF:'رضيع INF'};
-let P=null,L=[];
+const MAXP=60;
+let P=null,L=[],editIdx=-1;
+
+const toLatin=s=>String(s==null?'':s).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x0660).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-0x06F0);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cv=c=>c>='0'&&c<='9'?+c:c>='A'&&c<='Z'?c.charCodeAt(0)-55:0;
 const cd=s=>{let t=0;for(let i=0;i<s.length;i++)t+=cv(s[i])*[7,3,1][i%3];return t%10};
@@ -204,8 +136,11 @@ const ok=(s,c)=>cd(s)===(c==='<'?0:Number(c));
 const toN=s=>s.replace(/[OQD]/g,'0').replace(/[IL]/g,'1').replace(/Z/g,'2').replace(/S/g,'5').replace(/B/g,'8').replace(/G/g,'6');
 const toA=s=>s.replace(/0/g,'O').replace(/1/g,'I').replace(/5/g,'S').replace(/8/g,'B').replace(/2/g,'Z');
 const fmt=v=>{const [y,m,d]=(v||'').split('-');return y&&m&&d?d+MON[+m-1]+y.slice(2):''};
+const isoD=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v||''))?String(v):'';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const U=x=>toLatin(x).trim().toUpperCase();
 
+/* ---------- MRZ ---------- */
 function ymd(s,birth){
   if(!/^\d{6}$/.test(s))return '';
   let y=+s.slice(0,2);const m=s.slice(2,4),d=s.slice(4,6);
@@ -214,14 +149,21 @@ function ymd(s,birth){
   y=birth?(y>cy?1900+y:2000+y):(y>=70?1900+y:2000+y);
   return `${y}-${m}-${d}`;
 }
+const normLines=t=>toLatin(t).toUpperCase().replace(/[«‹]/g,'<').split(/\r?\n/).map(l=>l.replace(/[^A-Z0-9<]/g,'')).filter(Boolean);
+const isL1=s=>/^P[A-Z<][A-Z<]{3}/.test(s)&&s.slice(5).includes('<<')&&!/\d{6}/.test(s.slice(13,19));
 function lines(t){
-  let a=String(t).toUpperCase().replace(/[«‹]/g,'<').split(/\r?\n/).map(l=>l.replace(/[^A-Z0-9<]/g,'')).filter(Boolean);
-  if(a.length===1){const s=a[0];if(s.length>=80)a=[s.slice(0,44),s.slice(44)];else a=/^P[A-Z<]/.test(s)&&s.includes('<<')?[s,'']:['',s]}
+  let a=normLines(t);
+  if(a.length===1){const s=a[0];if(s.length>=80)a=[s.slice(0,44),s.slice(44)];else a=isL1(s)?[s,'']:['',s]}
   if(a.length>2)a=a.slice(-2);
   return a.map(l=>l?(l+'<'.repeat(44)).slice(0,44):'');
 }
+function pairs(t){
+  const a=normLines(t).filter(l=>l.length>=28),out=[];
+  for(let i=0;i<a.length;i++){if(isL1(a[i])&&a[i+1]&&!isL1(a[i+1])){out.push(a[i]+'\n'+a[i+1]);i++}}
+  return out;
+}
 function parse(t){
-  const [l1,l2]=lines(t);const r={chk:{}};
+  const [l1,l2]=lines(t);const r={chk:{},mrz:[l1,l2].filter(Boolean).join('\n')};
   if(l1){
     r.iss=toA(l1.slice(2,5)).replace(/</g,'');
     const [s,...g]=l1.slice(5).replace(/<+$/,'').split('<<');
@@ -240,32 +182,52 @@ function parse(t){
   }
   return r;
 }
-function fill(r){for(const k of ['sur','giv','num','nat','iss','dob','exp','sex'])if(r[k])$(k).value=r[k]}
-function clearForm(){for(const k of ['sur','giv','num','nat','iss','dob','exp','sex','mrz'])$(k).value='';P=null}
+const goodChk=c=>!!(c&&c.num&&c.dob&&c.exp);
+
+/* ---------- people & commands ---------- */
 function ageY(v){const [y,m,d]=v.split('-').map(Number),t=new Date();let a=t.getFullYear()-y;if(t.getMonth()+1<m||(t.getMonth()+1===m&&t.getDate()<d))a--;return a}
 function monthsOld(v){const [y,m,d]=v.split('-').map(Number),t=new Date();let n=(t.getFullYear()-y)*12+(t.getMonth()+1-m);if(t.getDate()<d)n--;return n}
+const typeOf=dob=>{const a=dob?ageY(dob):99;return a<2?'INF':a<12?'CHD':'ADT'};
 function expState(v){
   if(!v)return null;const [y,m,d]=v.split('-').map(Number),e=new Date(y,m-1,d),t=new Date();t.setHours(0,0,0,0);
   if(e<t)return 'x';const s=new Date(t);s.setMonth(s.getMonth()+6);return e<s?'w':'ok';
 }
-function rec(){
-  const U=id=>$(id).value.trim().toUpperCase();
-  const g=U('giv').replace(/\s+/g,' ');let first=g,mid='';
+const num2=id=>{const v=parseInt(toLatin($(id).value).replace(/\D/g,''),10);return v>0?v:0};
+const airline=()=>U($('al').value).replace(/[^A-Z0-9]/g,'').slice(0,2)||'YY';
+function build(f,pax){
+  const g=U(f.giv).replace(/\s+/g,' ');let first=g,mid='';
   if($('split').checked){const p=g.split(' ');first=p[0]||'';mid=p.slice(1).join(' ')}
-  const dob=$('dob').value,exp=$('exp').value;
-  const a=dob?ageY(dob):99,t=a<2?'INF':a<12?'CHD':'ADT';
-  const sx=$('sex').value;
-  return {sur:U('sur').replace(/\s+/g,' '),first,mid,num:U('num').replace(/\s/g,''),nat:U('nat'),iss:U('iss'),dob,exp,sex:sx?sx+(t==='INF'?'I':''):'',t,a,
-    pax:Math.max(1,parseInt($('pax').value,10)||1),seg:parseInt($('seg').value,10)||0,al:(U('al')||'YY')};
+  const t=typeOf(f.dob),sx=U(f.sex);
+  return {sur:U(f.sur).replace(/\s+/g,' '),first,mid,num:U(f.num).replace(/\s/g,''),nat:U(f.nat),iss:U(f.iss),dob:f.dob||'',exp:f.exp||'',
+    sex:sx?sx+(t==='INF'?'I':''):'',t,a:f.dob?ageY(f.dob):99,pax:pax||1,seg:num2('seg'),al:airline()};
 }
 const parts=r=>{const p=['P',r.iss,r.num,r.nat,fmt(r.dob),r.sex,fmt(r.exp),r.sur,r.first];if(r.mid)p.push(r.mid);return p};
 const amad=r=>`SRDOCS ${r.al} HK1-${parts(r).join('-')}${r.seg?'/S'+r.seg:''}/P${r.pax}`;
 const vid=r=>`4-${r.pax}FDOCS/${parts(r).join('/')}`;
 const NEED={sur:'اللقب',giv:'الاسم',num:'رقم الجواز',nat:'الجنسية',iss:'بلد الإصدار',sex:'الجنس',dob:'تاريخ الميلاد',exp:'تاريخ الانتهاء'};
-const hasAny=()=>['sur','giv','num','dob','exp','mrz'].some(k=>$(k).value.trim());
+const FIELDS=['sur','giv','num','nat','iss','dob','exp','sex'];
 
+function formFields(){const f={chk:P&&P.chk||{},mrz:$('mrz').value.trim()};for(const k of FIELDS)f[k]=$(k).value.trim();f.num=U(f.num).replace(/\s/g,'');return f}
+function fillForm(f){for(const k of FIELDS)if(f[k])$(k).value=f[k]}
+function clearForm(){for(const k of FIELDS.concat('mrz'))$(k).value='';P=null}
+const hasAny=()=>['sur','giv','num','dob','exp','mrz'].some(k=>$(k).value.trim());
+const nameOf=f=>(U(f.sur)||'؟')+'/'+(U(f.giv)||'؟');
+
+function autoPax(f){
+  if(typeOf(f.dob)==='INF'){const ad=[...L].reverse().find(x=>typeOf(x.f.dob)!=='INF');if(ad)return ad.pax}
+  const ps=L.filter(x=>typeOf(x.f.dob)!=='INF').map(x=>x.pax);return ps.length?Math.max(...ps)+1:1;
+}
+function nextPax(){$('pax').value=autoPax({dob:''})}
+const dupOf=(f,skip)=>f.num?L.findIndex((x,i)=>i!==skip&&x.f.num===f.num):-1;
+function addItem(f){
+  const d=dupOf(f,-1);
+  if(d>=0)return {dup:true,pax:L[d].pax};
+  const pax=autoPax(f);L.push({f,pax});return {dup:false,pax};
+}
+
+/* ---------- card ---------- */
 function update(){
-  const r=rec();
+  const f=formFields(),r=build(f,num2('pax')||1);
   $('oa').textContent=amad(r);$('ov').textContent=vid(r);
   const n=r.a<2?Math.max(0,monthsOld(r.dob||'2000-01-01')):r.a,w=r.a<2?(n>=3&&n<=10?'أشهر':'شهر'):(n>=3&&n<=10?'سنوات':'سنة');
   $('pt').textContent=TYPES[r.t]+(r.dob?` · ${n} ${w}`:'');
@@ -289,22 +251,43 @@ function update(){
   $('checks').innerHTML=c.map(([k,t])=>`<span class="${k}">${esc(t)}</span>`).join('');
 }
 function st(t,k){const e=$('st');e.textContent=t;e.className='st'+(k?' '+k:'')}
-function afterType(){const r=rec();if(r.t==='INF'){const ad=L.filter(x=>x.r.t!=='INF');if(ad.length)$('pax').value=ad[ad.length-1].r.pax}}
-function nextPax(){const ad=L.filter(x=>x.r.t!=='INF').map(x=>x.r.pax);$('pax').value=ad.length?Math.max(...ad)+1:1}
+function afterType(){if(editIdx<0&&typeOf($('dob').value)==='INF'){const ad=[...L].reverse().find(x=>typeOf(x.f.dob)!=='INF');if(ad)$('pax').value=ad.pax}}
+function report(r){
+  const good=goodChk(r&&r.chk);
+  st(good?'تمت القراءة وأرقام التحقق مطابقة — راجع الاسم ثم انسخ الأمر.':'تمت القراءة مع ملاحظات — راجع الحقول المعلّمة.',good?'ok':'bad');
+}
 function fromMrz(){
   const t=$('mrz').value;
   if(!t.trim()){P=null;update();return null}
-  const r=parse(t);P=r;fill(r);afterType();update();return r;
+  const r=parse(t);P=r;fillForm(r);afterType();update();return r;
 }
-function report(r){
-  const good=r&&r.chk&&r.chk.num&&r.chk.dob&&r.chk.exp;
-  st(good?'تمت القراءة وأرقام التحقق مطابقة — راجع الاسم ثم انسخ الأمر.':'تمت القراءة مع ملاحظات — راجع الحقول المعلّمة.',good?'ok':'bad');
+function showInCard(f){
+  setEdit(-1);clearForm();fillForm(f);P={chk:f.chk||{}};$('mrz').value=f.mrz||'';
+  nextPax();afterType();update();
+  if(f.chk&&'num' in f.chk)report(f);else st('قُرئت البيانات من الصفحة — راجع كل الحقول قبل النسخ.','bad');
+  try{APP&&APP.vibrate?APP.vibrate(90):navigator.vibrate&&navigator.vibrate(90)}catch(e){}
+}
+function setEdit(i){
+  editIdx=i;
+  $('add').textContent=i>=0?`حفظ تعديل الراكب P${L[i].pax}`:'أضف إلى قائمة الركاب';
+  $('new').textContent=i>=0?'إلغاء التعديل':'جواز جديد';
+  render();
 }
 
-let tm;
-$('mrz').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{const r=fromMrz();if(r&&'num' in r.chk){report(r);if(wedge&&r.chk.num&&r.chk.dob&&r.chk.exp&&r.sur){$('mrz').blur();try{APP&&APP.vibrate&&APP.vibrate(60)}catch(e){}}}},350)});
-for(const id of ['sur','giv','num','nat','iss','dob','exp','sex','pax','seg','split','al'])$(id).addEventListener('input',update);
-$('split').addEventListener('change',()=>{save();update()});
+/* ---------- inputs ---------- */
+let tm,wedge=false;
+$('mrz').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{
+  const many=pairs($('mrz').value);
+  if(many.length>1){$('mrz').value='';P=null;clearForm();update();batchFromText(many);return}
+  const r=fromMrz();
+  if(r&&'num' in r.chk){report(r);if(wedge&&goodChk(r.chk)&&r.sur){$('mrz').blur();try{APP&&APP.vibrate&&APP.vibrate(60)}catch(e){}}}
+},350)});
+for(const id of FIELDS.concat(['pax','seg','split','al']))$(id).addEventListener('input',()=>{
+  if(id==='pax'||id==='seg'){const el=$(id),v=toLatin(el.value).replace(/\D/g,'');if(v!==el.value)el.value=v}
+  if(id==='num'){const el=$(id),v=toLatin(el.value);if(v!==el.value)el.value=v}
+  update();if(id==='al'||id==='seg'||id==='split')render();
+});
+$('split').addEventListener('change',()=>{save();update();render()});
 $('al').addEventListener('change',save);
 $('dob').addEventListener('change',()=>{afterType();update()});
 function save(){try{localStorage.setItem('pdocs',JSON.stringify({al:$('al').value,split:$('split').checked}))}catch(e){}}
@@ -314,43 +297,67 @@ async function copy(text,btn){
   const old=btn.textContent;let done=false;
   if(APP&&APP.copy){try{APP.copy(text);done=true}catch(e){}}
   if(!done){try{await navigator.clipboard.writeText(text);done=true}catch(e){}}
+  if(!done){try{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();done=document.execCommand('copy');ta.remove()}catch(e){}}
   btn.textContent=done?'تم ✓':'تعذّر النسخ';
   setTimeout(()=>{btn.textContent=old},1600);
 }
 document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',()=>copy($(b.dataset.c).textContent,b)));
 
+/* ---------- passenger list ---------- */
 function render(){
   $('cnt').textContent=L.length?`(${L.length})`:'';
   $('empty').hidden=!!L.length;$('lb').hidden=!L.length;
-  $('list').innerHTML=L.map((x,i)=>`<li><div class="lr"><b>${esc(x.r.sur)}/${esc(x.r.first)}${x.r.mid?' '+esc(x.r.mid):''}</b><span class="tag">${esc(TYPES[x.r.t])} · P${x.r.pax}</span><button type="button" class="del" data-i="${i}">حذف</button></div><code dir="ltr">${esc(x.a)}</code><code dir="ltr">${esc(x.v)}</code></li>`).join('');
+  $('list').innerHTML=L.map((x,i)=>{
+    const r=build(x.f,x.pax),es=expState(x.f.exp),tags=[`<span class="tag">${esc(TYPES[r.t])}</span>`];
+    if(!goodChk(x.f.chk))tags.push('<span class="tag w">راجع البيانات</span>');
+    if(es==='x')tags.push('<span class="tag b">منتهي</span>');else if(es==='w')tags.push('<span class="tag w">أقل من 6 أشهر</span>');
+    return `<li class="${i===editIdx?'editing':''}"><div class="lr"><span class="px">P${r.pax}</span><b>${esc(r.sur)}/${esc(r.first)}${r.mid?' '+esc(r.mid):''}</b>${tags.join('')}<button type="button" class="ed" data-i="${i}">تعديل</button><button type="button" class="del" data-i="${i}">حذف</button></div><code dir="ltr">${esc(amad(r))}</code><code dir="ltr">${esc(vid(r))}</code></li>`;
+  }).join('');
 }
-$('list').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;L.splice(+b.dataset.i,1);render()});
+let undoT=null,undoData=null;
+function offerUndo(text,data){undoData=data;$('ut').textContent=text;$('undo').hidden=false;clearTimeout(undoT);undoT=setTimeout(()=>{$('undo').hidden=true;undoData=null},8000)}
+$('ub').addEventListener('click',()=>{if(!undoData)return;L.splice(undoData.at,0,...undoData.items);undoData=null;$('undo').hidden=true;render()});
+$('list').addEventListener('click',e=>{
+  const d=e.target.closest('.del'),ed=e.target.closest('.ed');
+  if(d){const i=+d.dataset.i,it=L[i];L.splice(i,1);if(editIdx===i)setEdit(-1);else if(editIdx>i)editIdx--;render();offerUndo(`حُذف ${nameOf(it.f)}`,{at:i,items:[it]});return}
+  if(ed){const i=+ed.dataset.i,it=L[i];clearForm();fillForm(it.f);P={chk:it.f.chk||{}};$('mrz').value=it.f.mrz||'';$('pax').value=it.pax;setEdit(i);update();
+    st(`تعديل الراكب P${it.pax}: غيّر ما تريد ثم اضغط «حفظ التعديل».`);$('card').scrollIntoView({behavior:'smooth',block:'start'})}
+});
+let addLock=false;
 $('add').addEventListener('click',()=>{
-  const r=rec();L.push({r,a:amad(r),v:vid(r)});render();
-  st(`أُضيف الراكب P${r.pax}. امسح الجواز التالي.`,'ok');
+  if(addLock)return;
+  const lock=()=>{addLock=true;setTimeout(()=>{addLock=false},600)};
+  const f=formFields(),pax=num2('pax')||1;
+  if(editIdx>=0){
+    const d=dupOf(f,editIdx);if(d>=0){st(`رقم الجواز هذا موجود في القائمة للراكب P${L[d].pax}.`,'bad');return}
+    lock();L[editIdx]={f,pax};const p=pax;setEdit(-1);clearForm();nextPax();$('th').hidden=true;update();render();st(`حُفظ تعديل الراكب P${p}.`,'ok');return;
+  }
+  const d=dupOf(f,-1);
+  if(d>=0){st(`هذا الجواز موجود في القائمة للراكب P${L[d].pax}.`,'bad');return}
+  lock();L.push({f,pax});render();
+  st(`أُضيف الراكب P${pax}. امسح الجواز التالي.`,'ok');
   clearForm();nextPax();$('th').hidden=true;update();
 });
-$('new').addEventListener('click',()=>{clearForm();$('th').hidden=true;nextPax();st('جاهز لجواز جديد.');update();window.scrollTo({top:0,behavior:'smooth'})});
-$('cpa').addEventListener('click',e=>copy(L.map(x=>x.a).join('\n'),e.currentTarget));
-$('cpv').addEventListener('click',e=>copy(L.map(x=>x.v).join('\n'),e.currentTarget));
-if(APP&&APP.share){$('shr').hidden=false;$('shr').addEventListener('click',()=>{try{APP.share('أماديوس:\n'+L.map(x=>x.a).join('\n')+'\n\nفيديكوم:\n'+L.map(x=>x.v).join('\n'))}catch(e){}})}
-$('clr').addEventListener('click',()=>{L=[];render();nextPax();update()});
+$('new').addEventListener('click',()=>{const was=editIdx>=0;setEdit(-1);clearForm();$('th').hidden=true;nextPax();st(was?'أُلغي التعديل.':'جاهز لجواز جديد.');update();window.scrollTo({top:0,behavior:'smooth'})});
+const allA=()=>L.map(x=>amad(build(x.f,x.pax))).join('\n'),allV=()=>L.map(x=>vid(build(x.f,x.pax))).join('\n');
+$('cpa').addEventListener('click',e=>copy(allA(),e.currentTarget));
+$('cpv').addEventListener('click',e=>copy(allV(),e.currentTarget));
+if(APP&&APP.share){$('shr').hidden=false;$('shr').addEventListener('click',()=>{try{APP.share('أماديوس:\n'+allA()+'\n\nفيديكوم:\n'+allV())}catch(e){}})}
+$('clr').addEventListener('click',()=>{const items=L.slice();L=[];setEdit(-1);render();nextPax();update();offerUndo(`مُسحت القائمة (${items.length})`,{at:0,items})});
 
-/* ---------- on-device reader ---------- */
+/* ---------- engines ---------- */
 function addScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('script '+src));document.body.append(s)})}
 function simd(){try{return WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))}catch(e){return false}}
 function b64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function loadModel(){
-  return new Promise((res,rej)=>{
-    const viaBridge=()=>{try{const s=APP&&APP.asset&&APP.asset('mrz.traineddata');if(!s)return rej(new Error('model'));res(b64(s))}catch(e){rej(e)}};
-    try{
-      const x=new XMLHttpRequest();x.open('GET','mrz.traineddata');x.responseType='arraybuffer';
-      x.onload=()=>{x.response&&x.response.byteLength>100000?res(new Uint8Array(x.response)):viaBridge()};
-      x.onerror=viaBridge;x.send();
-    }catch(e){viaBridge()}
-  });
+  const viaXhr=()=>new Promise((res,rej)=>{try{const x=new XMLHttpRequest();x.open('GET','mrz.traineddata');x.responseType='arraybuffer';
+    x.onload=()=>{x.response&&x.response.byteLength>100000?res(new Uint8Array(x.response)):rej(new Error('model'))};x.onerror=()=>rej(new Error('model'));x.send()}catch(e){rej(e)}});
+  const viaBridge=async()=>{const s=APP&&APP.asset&&APP.asset('mrz.traineddata');if(!s)throw new Error('model');return b64(s)};
+  const viaScript=async()=>{if(!window.MRZ_MODEL_B64)await addScript('mrz-model.js');const u=b64(window.MRZ_MODEL_B64);window.MRZ_MODEL_B64=null;return u};
+  const order=CLAUDE?[viaScript,viaXhr]:[viaXhr,viaBridge,viaScript];
+  return order.reduce((p,fn)=>p.catch(()=>fn()),Promise.reject(new Error('start')));
 }
-let engine=null;
+let engine=null,engineOK=false;
 function getEngine(){
   if(!engine){
     engine=(async()=>{
@@ -358,50 +365,174 @@ function getEngine(){
       await addScript(simd()?'core.js':'core-nosimd.js');
       await addScript('ocr.js');
       await MRZ.init(loadModel);
+      engineOK=true;
     })();
     engine.catch(()=>{engine=null});
   }
   return engine;
 }
-setTimeout(()=>{getEngine().then(()=>{if($('st').textContent==='جارٍ تجهيز القارئ…')st('القارئ جاهز. امسح الجواز أو اختر صورة.')},()=>st('تعذّر تجهيز القارئ. يمكنك كتابة سطري MRZ يدوياً.','bad'))},300);
-
-function applyMrz(r){
-  $('mrz').value=[r.l1,r.l2].filter(Boolean).join('\n');
-  const p=fromMrz();report(p);
-  try{APP&&APP.vibrate?APP.vibrate(90):navigator.vibrate&&navigator.vibrate(90)}catch(e){}
+let pdfLib=null;
+function getPdf(){
+  if(!pdfLib){pdfLib=(async()=>{await addScript('pdf.min.js');await addScript('pdf.worker.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';return pdfjsLib})();pdfLib.catch(()=>{pdfLib=null})}
+  return pdfLib;
 }
+let sampleP=null,sampleOff=false;
+if(CLAUDE){try{sampleP=window.claude.use('sample')}catch(e){sampleP=Promise.resolve(null)}}
+const READY='القارئ جاهز. امسح الجواز أو اختر صوراً أو ملفات PDF.';
+function eng(t,k){$('engT').textContent=t;$('eng').className='eng '+(k||'')}
+setTimeout(()=>{getEngine().then(()=>{eng(APP?'جاهز · يعمل بدون إنترنت':'جاهز · القراءة على جهازك','ok');if($('st').textContent.startsWith('جارٍ تجهيز'))st(READY)},()=>{eng(CLAUDE?'جاهز · قراءة متقدمة':'القارئ غير متاح',CLAUDE?'ok':'bad');st(CLAUDE?'ستُقرأ الصور بالقراءة الآلية المتقدمة.':'تعذّر تجهيز القارئ. يمكنك كتابة سطري MRZ يدوياً.',CLAUDE?'':'bad')})},300);
 
-async function readFile(f){
-  if(!f||!/^image\//.test(f.type||'image/'))return;
-  clearForm();update();
-  let url;try{url=URL.createObjectURL(f);$('th').src=url;$('th').hidden=false}catch(_){}
-  st('جارٍ قراءة الصورة…','busy');
+/* ---------- files: images, PDF pages, several at once ---------- */
+const isPdf=f=>/pdf/i.test(f.type||'')||/\.pdf$/i.test(f.name||'');
+const isImg=f=>/^image\//i.test(f.type||'')||/\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name||'');
+function loadImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>res(i);i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error(/hei[cf]/i.test(f.type+f.name)?'heic':'img'))};i.src=u})}
+async function renderPage(doc,n){
+  const page=await doc.getPage(n),v1=page.getViewport({scale:1}),k=Math.min(4,2400/Math.max(v1.width,v1.height)),vp=page.getViewport({scale:k});
+  const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  await page.render({canvasContext:x,viewport:vp}).promise;page.cleanup();return c;
+}
+function jpeg(src,max,box){
+  const W=src.naturalWidth||src.width,H=src.naturalHeight||src.height,b=box||{x0:0,y0:0,x1:1,y1:1};
+  const sx=W*b.x0,sy=H*b.y0,sw=W*(b.x1-b.x0),sh=H*(b.y1-b.y0),k=Math.min(1,max/Math.max(sw,sh));
+  const c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,sx,sy,sw,sh,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',.9));
+}
+const PROMPT=`These images all come from ONE photo or scanned page. Image 1 is the whole page; any further images are enlarged parts of the same page.
+The page may show zero, one or several passport data pages. For EACH distinct passport data page, read the two machine-readable zone (MRZ) lines at its bottom exactly, character by character (44 characters per line; keep every '<' filler), and read the printed fields of its visual zone in Latin letters.
+Reply with only a JSON array, one object per passport, without duplicates:
+[{"mrz1":"P<...","mrz2":"...","surname":"","given_names":"","passport_number":"","nationality":"3-letter code","issuing_country":"3-letter code","birth_date":"YYYY-MM-DD","sex":"M or F","expiry_date":"YYYY-MM-DD"}]
+Use "" for anything unreadable. Reply [] if there is no passport data page.`;
+function fromAI(j){
+  if(!j||typeof j!=='object')return null;
+  const S=x=>U(x==null?'':x),m=[S(j.mrz1),S(j.mrz2)].filter(Boolean).join('\n');
+  const p=m?parse(m):{chk:{},mrz:''},f={chk:p.chk||{},mrz:p.mrz||''};
+  for(const k of FIELDS)f[k]=p[k]||'';
+  const put=(k,v,good)=>{if(v&&(!f[k]||good===false))f[k]=v};
+  put('sur',S(j.surname).replace(/[^A-Z \-']/g,''));put('giv',S(j.given_names).replace(/[^A-Z \-']/g,''));
+  put('num',S(j.passport_number).replace(/[^A-Z0-9]/g,''),f.chk.num);
+  put('nat',S(j.nationality).replace(/[^A-Z]/g,'').slice(0,3));put('iss',S(j.issuing_country).replace(/[^A-Z]/g,'').slice(0,3));
+  put('dob',isoD(j.birth_date),f.chk.dob);put('exp',isoD(j.expiry_date),f.chk.exp);
+  if(!f.sex&&/^[MF]$/.test(S(j.sex)))f.sex=S(j.sex);
+  return f.num||f.sur?f:null;
+}
+const AIERR={rate_limited:'طلبات كثيرة الآن، انتظر قليلاً ثم أعد المحاولة.',image_rejected:'تعذّر فتح الصورة للقراءة.',session_expired:'انتهت الجلسة، سجّل الدخول من جديد.',refused:'تعذّرت قراءة هذه الصورة.'};
+const AIOFF=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','images_unavailable'];
+async function askAI(src,signal){
+  if(!CLAUDE||sampleOff)return {list:[]};
+  const sample=await sampleP;if(!sample){sampleOff=true;return {list:[]}}
+  const lim=await sample.limits().catch(()=>null);if(!lim||!lim.images){sampleOff=true;return {list:[]}}
+  const W=src.naturalWidth||src.width,H=src.naturalHeight||src.height,imgs=[await jpeg(src,1600)];
+  if(lim.images.maxCount>=3){
+    if(H>W*1.15)imgs.push(await jpeg(src,1600,{x0:0,y0:0,x1:1,y1:.56}),await jpeg(src,1600,{x0:0,y0:.44,x1:1,y1:1}));
+    else if(W>H*1.15)imgs.push(await jpeg(src,1600,{x0:0,y0:0,x1:.56,y1:1}),await jpeg(src,1600,{x0:.44,y0:0,x1:1,y1:1}));
+  }
   try{
-    await getEngine();
-    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
-    const r=await MRZ.readPhoto(img);
-    if(r&&r.l2&&r.sc>=6){applyMrz(r)}
-    else st('لم أجد سطري MRZ في الصورة. صوّر صفحة البيانات كاملة وبإضاءة جيدة، أو استخدم المسح بالكاميرا.','bad');
-  }catch(err){st('تعذّرت قراءة الصورة. جرّب صورة أخرى أو المسح بالكاميرا.','bad')}
+    const arr=await sample.json(PROMPT,{images:imgs.filter(Boolean),signal});
+    const out=[];for(const j of (Array.isArray(arr)?arr:[arr])){const f=fromAI(j);if(f&&!out.some(o=>o.num&&o.num===f.num))out.push(f)}
+    return {list:out};
+  }catch(e){
+    const c=e&&e.code;if(c==='cancelled')return {list:[],cancel:true};
+    if(AIOFF.includes(c)){sampleOff=true;return {list:[],err:'القراءة الآلية المتقدمة غير مسموحة في هذا العرض.'}}
+    return {list:[],err:AIERR[c]||'تعذّرت القراءة الآلية لهذه الصورة.'};
+  }
 }
-$('gal').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';readFile(f)});
+
+let job=null;
+const people=n=>n===1?'راكب واحد':n===2?'راكبان':n<=10?`${n} ركاب`:`${n} راكباً`;
+const bp={
+  open(){$('bp').hidden=false;$('bpl').innerHTML='';$('bpgo').hidden=true;$('bpx').hidden=true;$('bstop').hidden=false;this.bar(0)},
+  title(t){$('bpt').textContent=t},
+  bar(p){$('bpbar').style.width=Math.round(p*100)+'%'},
+  row(label,text,k){const li=document.createElement('li');li.className=k||'';const a=document.createElement('span');a.textContent=label;const b=document.createElement('b');b.textContent=text;li.append(a,b);$('bpl').append(li);li.scrollIntoView({block:'nearest'})},
+  done(){$('bstop').hidden=true;$('bpx').hidden=false;$('bpgo').hidden=!L.length;this.bar(1)}
+};
+$('bstop').addEventListener('click',()=>{if(job)job.abort()});
+$('bpx').addEventListener('click',()=>{$('bp').hidden=true});
+$('bpgo').addEventListener('click',()=>{document.querySelector('.s3').scrollIntoView({behavior:'smooth'})});
+
+async function processFiles(list){
+  const files=[...list].filter(Boolean);if(!files.length)return;
+  if(job)job.abort();
+  const ctl=new AbortController();job=ctl;const sig=ctl.signal;
+  bp.open();bp.title('جارٍ تجهيز الملفات…');st('جارٍ القراءة…','busy');
+  const single=files.length===1&&isImg(files[0])&&!isPdf(files[0]);
+  if(single){try{$('th').src=URL.createObjectURL(files[0]);$('th').hidden=false}catch(e){}}else $('th').hidden=true;
+  const sources=[];
+  for(const f of files){
+    if(sig.aborted)break;
+    if(isPdf(f)){
+      try{
+        const lib=await getPdf(),doc=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false}).promise;
+        const n=Math.min(doc.numPages,MAXP);
+        for(let i=1;i<=n;i++)sources.push({label:`${f.name} — صفحة ${i} من ${doc.numPages}`,get:()=>renderPage(doc,i)});
+        if(doc.numPages>MAXP)bp.row(f.name,`فيه ${doc.numPages} صفحة، وسأقرأ أول ${MAXP} صفحة فقط.`,'w');
+      }catch(e){bp.row(f.name,e&&e.name==='PasswordException'?'الملف محمي بكلمة مرور — احفظه بدون كلمة مرور ثم أعد اختياره.':'تعذّر فتح ملف PDF هذا.','b')}
+    }else if(isImg(f)){
+      if(f.size>40e6)bp.row(f.name,'الصورة كبيرة جداً (أكثر من 40 ميغابايت).','b');
+      else sources.push({label:f.name,get:()=>loadImg(f)});
+    }else bp.row(f.name||'ملف','نوع غير مدعوم — اختر صورة أو ملف PDF.','b');
+  }
+  let eng=false;
+  try{await getEngine();eng=true}catch(e){}
+  if(!eng&&!CLAUDE){bp.title('تعذّر تجهيز القارئ.');bp.done();st('تعذّر تجهيز القارئ. يمكنك كتابة سطري MRZ يدوياً.','bad');job=null;return}
+  const found=[];let added=0,dups=0,none=0,firstMode=sources.length===1;
+  for(let k=0;k<sources.length;k++){
+    if(sig.aborted)break;
+    const s=sources[k];bp.title(`جارٍ قراءة ${k+1} من ${sources.length}…`);bp.bar(k/sources.length);
+    let src;
+    try{src=await s.get()}catch(e){bp.row(s.label,e&&e.message==='heic'?'صيغة HEIC غير مدعومة هنا — صوّرها بصيغة JPG.':'تعذّر فتح الصورة.','b');none++;continue}
+    let recs=[],why='';
+    if(eng){try{const r=await MRZ.readPhotoAll(src,{signal:sig});recs=r.list.map(x=>parse(x.l1+'\n'+x.l2))}catch(e){}}
+    if(!recs.length&&!sig.aborted&&CLAUDE&&!sampleOff){
+      bp.title(`قراءة متقدمة ${k+1} من ${sources.length}…`);
+      const a=await askAI(src,sig);recs=a.list;why=a.err||'';
+    }
+    if(sig.aborted)break;
+    if(!recs.length){none++;bp.row(s.label,why||'لم أجد جوازاً في هذه الصورة. تأكد أن السطرين السفليين ظاهران وواضحان.','b');continue}
+    if(firstMode&&recs.length===1){found.push(recs[0]);bp.row(s.label,`✓ ${nameOf(recs[0])}`,goodChk(recs[0].chk)?'':'w');continue}
+    firstMode=false;
+    for(const f of recs){const r=addItem(f);if(r.dup){dups++;bp.row(s.label,`مكرر: ${nameOf(f)} موجود للراكب P${r.pax}`,'w')}else{added++;bp.row(s.label,`✓ ${nameOf(f)} · P${r.pax}${goodChk(f.chk)?'':' — راجع البيانات'}`,goodChk(f.chk)?'':'w')}}
+    render();
+  }
+  const stopped=sig.aborted;job=null;
+  if(found.length===1&&!added){showInCard(found[0]);bp.title(stopped?'أُوقفت القراءة.':'تمت القراءة — البيانات في البطاقة.');bp.done();if(single)$('bp').hidden=true;return}
+  nextPax();update();
+  const msg=[added?`أُضيف ${people(added)} إلى القائمة`:'',dups?`${dups} مكرر`:'',none?`${none} بلا جواز`:''].filter(Boolean).join('، ')||'لم أجد أي جواز';
+  bp.title((stopped?'أُوقفت القراءة. ':'')+msg+'.');bp.done();
+  st(msg+'.',added?'ok':'bad');
+  if(added)try{APP&&APP.vibrate?APP.vibrate(90):navigator.vibrate&&navigator.vibrate(90)}catch(e){}
+}
+function batchFromText(list){
+  bp.open();let added=0,dups=0;
+  for(const t of list){const f=parse(t),r=addItem(f);if(r.dup){dups++;bp.row('MRZ',`مكرر: ${nameOf(f)} موجود للراكب P${r.pax}`,'w')}else{added++;bp.row('MRZ',`✓ ${nameOf(f)} · P${r.pax}${goodChk(f.chk)?'':' — راجع البيانات'}`,goodChk(f.chk)?'':'w')}}
+  render();nextPax();update();
+  const msg=`أُضيف ${people(added)} إلى القائمة${dups?`، ${dups} مكرر`:''}.`;bp.title(msg);bp.done();st(msg,added?'ok':'bad');
+}
+$('gal').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';processFiles(f)});
+$('cap').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';processFiles(f)});
 document.addEventListener('dragover',e=>{e.preventDefault()});
-document.addEventListener('drop',e=>{e.preventDefault();const f=[...(e.dataTransfer&&e.dataTransfer.files||[])].find(x=>/^image\//.test(x.type));if(f)readFile(f)});
+document.addEventListener('drop',e=>{e.preventDefault();const f=[...(e.dataTransfer&&e.dataTransfer.files||[])].filter(x=>isImg(x)||isPdf(x));if(f.length)processFiles(f)});
 document.addEventListener('paste',e=>{
-  const cd=e.clipboardData;if(!cd)return;
-  const f=[...(cd.files||[])].find(x=>/^image\//.test(x.type));
-  if(f){e.preventDefault();readFile(f);return}
-  const t=cd.getData('text')||'';const el=document.activeElement;
-  if(!el||el===document.body||el.tagName==='BUTTON'){if(/[A-Z0-9<]{30,}/i.test(t.replace(/\s/g,''))){e.preventDefault();clearForm();$('mrz').value=t;const r=fromMrz();if(r&&'num' in r.chk)report(r)}}
+  const cdt=e.clipboardData;if(!cdt)return;
+  const f=[...(cdt.files||[])].filter(x=>isImg(x)||isPdf(x));
+  if(f.length){e.preventDefault();processFiles(f);return}
+  const t=cdt.getData('text')||'',el=document.activeElement;
+  if(!el||el===document.body||el.tagName==='BUTTON'){
+    const many=pairs(t);
+    if(many.length>1){e.preventDefault();batchFromText(many);return}
+    if(/[A-Z0-9<]{30,}/i.test(toLatin(t).replace(/\s/g,''))){e.preventDefault();clearForm();$('mrz').value=t;const r=fromMrz();if(r&&'num' in r.chk)report(r)}
+  }
 });
 /* hardware passport readers that type like a keyboard */
-let wedge=false;
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&window.onBack&&window.onBack())return;
   const el=document.activeElement,tag=el&&el.tagName;
   if(e.ctrlKey||e.altKey||e.metaKey||e.key.length!==1||!/[A-Za-z0-9<]/.test(e.key))return;
   if(tag==='TEXTAREA'||tag==='SELECT'||(tag==='INPUT'&&!/^(checkbox|radio|button|file)$/.test(el.type))||!$('scanner').hidden)return;
   e.preventDefault();
+  if(editIdx>=0)setEdit(-1);
   clearForm();$('th').hidden=true;update();
   const ta=$('mrz');ta.focus();ta.value=e.key.toUpperCase();wedge=true;
   st('جارٍ استقبال البيانات من جهاز القارئ…','busy');
@@ -409,14 +540,15 @@ document.addEventListener('keydown',e=>{
 });
 $('mrz').addEventListener('blur',()=>{wedge=false});
 
-let stream=null,scanning=false,torchOn=false;
+/* ---------- live camera ---------- */
+let stream=null,scanning=false,torchOn=false,cont=false,lastL2='',lastT=0,contAdded=0;
 async function openScanner(){
   st('جارٍ تشغيل الكاميرا…','busy');
   try{
     stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
-  }catch(e){st(PC?'لم أجد كاميرا تعمل. تأكد أن الكاميرا متصلة وغير مستخدمة في برنامج آخر، أو اسحب صورة الجواز إلى البرنامج.':'لا يمكن تشغيل الكاميرا. اسمح للتطبيق باستخدام الكاميرا من إعدادات الهاتف، أو اختر صورة من المعرض.','bad');return}
-  const v=$('vid');v.srcObject=stream;$('scanner').hidden=false;$('frame').classList.remove('found');
-  $('sst').textContent=PC?'ضع الجواز أمام الكاميرا داخل الإطار، والسطرين السفليين داخل الشريط الأزرق — Esc للإلغاء':'ضع صفحة الجواز داخل الإطار، والسطرين السفليين داخل الشريط الأزرق';
+  }catch(e){st(PC?'لم أجد كاميرا تعمل. تأكد أن الكاميرا متصلة وغير مستخدمة في برنامج آخر، أو اختر صورة الجواز.':'لا يمكن تشغيل الكاميرا. اسمح باستخدام الكاميرا من الإعدادات، أو اختر صورة من المعرض.','bad');return}
+  const v=$('vid');v.srcObject=stream;$('scanner').hidden=false;$('frame').classList.remove('found');$('sok').hidden=true;contAdded=0;
+  $('sst').textContent=PC?'ضع الجواز أمام الكاميرا داخل الإطار، والسطرين السفليين داخل الشريط — Esc للإنهاء':'ضع صفحة الجواز داخل الإطار، والسطرين السفليين داخل الشريط';
   try{await v.play()}catch(e){}
   const tr=stream.getVideoTracks()[0];
   try{const caps=tr.getCapabilities?tr.getCapabilities():{};$('torch').hidden=!caps.torch;
@@ -430,11 +562,15 @@ function closeScanner(){
   scanning=false;torchOn=false;
   if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
   $('vid').srcObject=null;$('scanner').hidden=true;
+  if(contAdded){nextPax();update();st(`أُضيف ${contAdded} بالمسح المتتابع.`,'ok');document.querySelector('.s3').scrollIntoView({behavior:'smooth'})}
 }
-window.onBack=()=>{if(!$('scanner').hidden){closeScanner();st('أُلغي المسح.');return true}return false};
+window.onBack=()=>{if(!$('scanner').hidden){closeScanner();if(!contAdded)st('أُلغي المسح.');return true}return false};
 $('scanBtn').addEventListener('click',openScanner);
-$('close').addEventListener('click',()=>{closeScanner();st('أُلغي المسح.')});
+$('close').addEventListener('click',()=>{closeScanner();if(!contAdded)st('أُلغي المسح.')});
 $('torch').addEventListener('click',async()=>{try{torchOn=!torchOn;await stream.getVideoTracks()[0].applyConstraints({advanced:[{torch:torchOn}]})}catch(e){}});
+function setCont(v){cont=v;$('cont').setAttribute('aria-pressed',String(v));$('cont').textContent=v?'مسح متتابع: نعم':'مسح متتابع: لا';try{localStorage.setItem('pdocs-cont',v?'1':'0')}catch(e){}}
+$('cont').addEventListener('click',()=>setCont(!cont));
+try{setCont(localStorage.getItem('pdocs-cont')==='1')}catch(e){setCont(false)}
 
 function grab(v){const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);return c}
 function bandRect(v){
@@ -445,7 +581,7 @@ function bandRect(v){
   return {cx:(x0+x1)/2,cy:(y0+y1)/2,w:x1-x0,h:y1-y0};
 }
 async function loop(){
-  const v=$('vid');let n=0,keep=null,extra=0;
+  const v=$('vid');let n=0,keep=null,extra=0,okT=null;
   try{await getEngine()}catch(e){closeScanner();st('تعذّر تجهيز القارئ.','bad');return}
   while(scanning){
     if(v.readyState<2||!v.videoWidth){await sleep(150);continue}
@@ -457,29 +593,48 @@ async function loop(){
       if(!(r&&r.valid)&&n%3===0){const r2=await MRZ.readPhoto(c);if(r2&&(!r||r2.sc>r.sc))r=r2}
     }catch(e){}
     if(!scanning)return;
-    if(r&&r.valid){
-      if(r.l1||extra>=2){closeScanner();applyMrz(r);return}
-      keep=r;extra++;
-    }else if(keep&&extra>=2){closeScanner();applyMrz(keep);return}
+    const hit=r&&r.valid?r:null;
+    if(hit&&!hit.l1&&extra<2){keep=hit;extra++;await sleep(60);continue}
+    const use=hit||(keep&&extra>=2?keep:null);
+    if(use){
+      keep=null;extra=0;
+      if(!cont){closeScanner();showInCard(parse(use.l1+'\n'+use.l2));return}
+      if(use.l2===lastL2&&Date.now()-lastT<5000){await sleep(120);continue}
+      lastL2=use.l2;lastT=Date.now();
+      const f=parse(use.l1+'\n'+use.l2),res=addItem(f);render();
+      try{APP&&APP.vibrate?APP.vibrate(90):navigator.vibrate&&navigator.vibrate(90)}catch(e){}
+      const ok=$('sok');ok.hidden=false;
+      ok.textContent=res.dup?`موجود مسبقاً: ${nameOf(f)} (P${res.pax}) — ضع الجواز التالي`:`✓ أُضيف ${nameOf(f)} · P${res.pax} — ضع الجواز التالي`;
+      if(!res.dup)contAdded++;
+      clearTimeout(okT);okT=setTimeout(()=>{ok.hidden=true},3500);
+      await sleep(900);continue;
+    }
     $('frame').classList.toggle('found',!!(r&&r.sc>=6));
-    $('sst').textContent=r&&r.sc>=4?'اقتربنا… ثبّت الهاتف قليلاً':'ضع السطرين السفليين داخل الشريط الأزرق، مع إضاءة جيدة';
+    $('sst').textContent=r&&r.sc>=4?'اقتربنا… ثبّت الهاتف قليلاً':'ضع السطرين السفليين داخل الشريط، مع إضاءة جيدة';
     await sleep(60);
   }
 }
 
+/* ---------- per-platform wording ---------- */
+if(CLAUDE){$('scanBtn').hidden=true;$('capL').hidden=false}
 if(PC){
-  $('lead').textContent='امسح الجواز بكاميرا الكمبيوتر أو السكانر أو جهاز قارئ الجوازات، راجع البطاقة، ثم انسخ أمر DOCS لأماديوس أو فيديكوم.';
-  $('galT').textContent='فتح صورة جواز (سكانر أو ملف)';
+  $('lead').textContent='امسح الجواز بكاميرا الكمبيوتر أو السكانر أو جهاز قارئ الجوازات، أو افتح عدة صور وملفات PDF مرة واحدة، ثم انسخ أوامر DOCS لأماديوس أو فيديكوم.';
+  $('galT').textContent='فتح صور أو ملفات PDF (سكانر أو ملفات)';
   $('scanBtn').lastChild.textContent='امسح بكاميرا الكمبيوتر';
-  $('hint').textContent='جهاز قارئ الجوازات: مرّر الجواز في أي وقت وتُملأ البطاقة تلقائياً. ويمكنك سحب صورة الجواز إلى نافذة البرنامج أو لصقها بـ Ctrl+V.';
+  $('hint').querySelector('li span').textContent='افتح عدة صور أو ملفات PDF معاً، أو اسحبها إلى النافذة، أو الصقها بـ Ctrl+V، وكل جواز يُعثر عليه يُضاف إلى قائمة الركاب.';
 }
+const NOTE={
+  app:'التطبيق لا يتصل بالإنترنت: قراءة الجواز تتم على الهاتف نفسه، ولا تُحفظ الصور ولا البيانات، وتُمسح القائمة عند إغلاق التطبيق.',
+  desk:'البرنامج لا يتصل بالإنترنت: قراءة الجواز تتم على هذا الكمبيوتر نفسه، ولا تُحفظ الصور ولا البيانات، وتُمسح القائمة عند إغلاق البرنامج.',
+  web:'قراءة الجواز تتم داخل المتصفح على جهازك نفسه: لا تُرسل صور الجوازات ولا بياناتها إلى أي خادم، ولا تُحفظ، وتُمسح القائمة عند إغلاق الصفحة. بعد أول فتح للصفحة تعمل أيضاً بدون إنترنت.',
+  ai:'تُقرأ الصور أولاً على جهازك نفسه. إذا تعذّرت القراءة تُرسل الصورة للقراءة الآلية المتقدمة بعد موافقتك. لا تحفظ الصفحة الصور ولا البيانات، وتُمسح القائمة عند إغلاقها.'
+};
+document.querySelector('.note').textContent=DESK?NOTE.desk:APP?NOTE.app:CLAUDE?NOTE.ai:NOTE.web;
 if(WEB){
-  if(!PC)$('lead').textContent='امسح الجواز بالكاميرا، راجع البطاقة، ثم انسخ أمر DOCS لأماديوس أو فيديكوم.';
-  document.querySelector('.note').textContent='قراءة الجواز تتم داخل المتصفح على جهازك نفسه: لا تُرسل صور الجوازات ولا بياناتها إلى أي خادم، ولا تُحفظ، وتُمسح القائمة عند إغلاق الصفحة. بعد أول فتح للصفحة تعمل أيضاً بدون إنترنت.';
   if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-  window.addEventListener('popstate',()=>{if(!$('scanner').hidden){closeScanner();st('أُلغي المسح.')}});
+  window.addEventListener('popstate',()=>{if(!$('scanner').hidden){closeScanner();if(!contAdded)st('أُلغي المسح.')}});
 }
-update();
+nextPax();update();render();
 }
 </script>
 </body>

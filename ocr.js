@@ -160,18 +160,35 @@ window.MRZ = (function () {
     return better(r, r2);
   }
 
-  // Find and read the MRZ anywhere in a still photo (any of the 4 orientations).
-  async function readPhoto(img, onStep) {
-    var W = img.naturalWidth || img.width, H = img.naturalHeight || img.height, best = null;
+  // Group the '<<' words into separate MRZ blocks (several passports on one page).
+  function groups(core, lh) {
+    var g = [];
+    core.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (b) {
+      var hit = null;
+      for (var i = 0; i < g.length; i++) {
+        var c = g[i], vg = b.y - c.y1, ov = Math.min(b.x + b.w, c.x1) - Math.max(b.x, c.x0);
+        if (vg < lh * 2.5 && b.y + b.h > c.y0 - lh * 2.5 && ov > -lh * 1.6) { hit = c; break; }
+      }
+      if (hit) { hit.x0 = Math.min(hit.x0, b.x); hit.y0 = Math.min(hit.y0, b.y); hit.x1 = Math.max(hit.x1, b.x + b.w); hit.y1 = Math.max(hit.y1, b.y + b.h); hit.n++; }
+      else g.push({ x0: b.x, y0: b.y, x1: b.x + b.w, y1: b.y + b.h, n: 1 });
+    });
+    return g.filter(function (c) { return c.x1 - c.x0 >= lh * 8; });
+  }
+
+  // Find and read every passport MRZ in a still photo or scanned page (any of the 4 orientations).
+  // Returns {list: [valid results, top to bottom], weak: best unconfirmed result or null}.
+  async function readPhotoAll(img, opt) {
+    opt = opt || {};
+    var W = img.naturalWidth || img.width, H = img.naturalHeight || img.height, weak = null, list = [];
     var rots = [0, 90, 270, 180];
     for (var ri = 0; ri < rots.length; ri++) {
+      if (opt.signal && opt.signal.aborted) break;
       var rot = rots[ri], side = rot % 180 ? [H, W] : [W, H];
-      var ks = Math.min(1, 2400 / Math.max(side[0], side[1]));
+      var ks = Math.min(1, (opt.maxSide || 2400) / Math.max(side[0], side[1]));
       var R;
       if (rot) { R = canvas(side[0] * ks, side[1] * ks); var rx = ctx(R); rx.translate(R.width / 2, R.height / 2); rx.rotate(rot * Math.PI / 180); rx.drawImage(img, -W * ks / 2, -H * ks / 2, W * ks, H * ks); }
       else R = warp(img, W / 2, H / 2, W, H, 0, ks);
-      if (onStep) onStep(ri);
-      var kd = Math.min(1, 1600 / R.width), det = clean(warp(R, R.width / 2, R.height / 2, R.width, R.height, 0, kd));
+      var kd = Math.min(1, 1600 / Math.max(R.width, R.height * 0.75)), det = clean(warp(R, R.width / 2, R.height / 2, R.width, R.height, 0, kd));
       var tsv = await recog(det, 11, true), all = [], core = [];
       tsv.split('\n').forEach(function (row) {
         var f = row.split('\t');
@@ -184,22 +201,40 @@ window.MRZ = (function () {
       });
       if (!core.length) continue;
       var hs = core.map(function (b) { return b.h; }).sort(function (a, b) { return a - b; });
-      var lh = hs[hs.length >> 1] || 20, cy0 = Infinity, cy1 = 0;
-      core.forEach(function (b) { cy0 = Math.min(cy0, b.y); cy1 = Math.max(cy1, b.y + b.h); });
-      var top = cy0 - lh * 0.6, bot = cy1 + lh * 2.6, x0 = Infinity, y0 = Infinity, x1 = 0, y1 = 0;
-      all.forEach(function (b) {
-        var m = b.y + b.h / 2;
-        if (m < top || m > bot || b.h > lh * 1.8 || b.h < lh * 0.5) return;
-        x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h);
-      });
-      var ax0 = Math.max(0, x0 - lh * 2), ax1 = Math.min(R.width, x1 + lh * 2);
-      var ay0 = Math.max(0, Math.min(y0, cy0) - lh * 1.2), ay1 = Math.min(R.height, Math.max(y1, cy1 + lh * 1.8) + lh * 1.2);
-      var r = await readBand(R, (ax0 + ax1) / 2, (ay0 + ay1) / 2, ax1 - ax0, ay1 - ay0);
-      best = better(best, r);
-      if (best && best.valid) return best;
+      var lh = hs[hs.length >> 1] || 20, G = groups(core, lh);
+      for (var gi = 0; gi < G.length; gi++) {
+        if (opt.signal && opt.signal.aborted) break;
+        var c = G[gi], gw = c.x1 - c.x0;
+        var top = c.y0 - lh * 0.6, bot = c.y1 + lh * 2.6;
+        var x0 = c.x0, y0 = c.y0, x1 = c.x1, y1 = c.y1, used = [], grew = true;
+        var band = all.filter(function (b) { var m = b.y + b.h / 2; return m >= top && m <= bot && b.h <= lh * 1.8 && b.h >= lh * 0.5; });
+        while (grew) {
+          grew = false;
+          band.forEach(function (b, i) {
+            if (used[i] || b.x > x1 + lh * 1.6 || b.x + b.w < x0 - lh * 1.6) return;
+            used[i] = true; grew = true;
+            x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h);
+          });
+        }
+        if (x1 - x0 > gw * 1.9 + lh * 6) { x0 = Math.max(x0, c.x0 - gw * 0.45); x1 = Math.min(x1, c.x1 + gw * 0.45); }
+        var ax0 = Math.max(0, x0 - lh * 2), ax1 = Math.min(R.width, x1 + lh * 2);
+        var ay0 = Math.max(0, Math.min(y0, c.y0) - lh * 1.2), ay1 = Math.min(R.height, Math.max(y1, c.y1 + lh * 1.8) + lh * 1.2);
+        var r = await readBand(R, (ax0 + ax1) / 2, (ay0 + ay1) / 2, ax1 - ax0, ay1 - ay0);
+        if (r && r.valid) {
+          if (!list.some(function (q) { return q.l2 === r.l2; })) { r.y = ay0; r.x = ax0; list.push(r); }
+          if (opt.max && list.length >= opt.max) break;
+        } else weak = better(weak, r);
+      }
+      if (list.length) break;
     }
-    return best;
+    list.sort(function (a, b) { return Math.abs(a.y - b.y) > 40 ? a.y - b.y : a.x - b.x; });
+    return { list: list, weak: weak };
   }
 
-  return { init: init, readBand: readBand, readPhoto: readPhoto, pick: pick };
+  async function readPhoto(img) {
+    var r = await readPhotoAll(img, { max: 1 });
+    return r.list[0] || r.weak;
+  }
+
+  return { init: init, readBand: readBand, readPhoto: readPhoto, readPhotoAll: readPhotoAll, pick: pick };
 })();
