@@ -1,6 +1,6 @@
 /* Offline support. Page and code files: newest from the network first, saved copy when offline.
    Large engine files (OCR engine, model, PDF library, fonts): saved copy first. */
-const CACHE = 'pdocs-v6';
+const CACHE = 'pdocs-v7';
 const SHELL = ['./', './index.html', './style.css', './ocr.js', './manifest.webmanifest'];
 const HEAVY = ['./mrz.traineddata', './pdf.min.js', './pdf.worker.min.js', './icon-192.png', './icon-512.png',
   './fonts/plex-arabic-ar-400.woff2', './fonts/plex-arabic-ar-600.woff2', './fonts/plex-arabic-ar-700.woff2',

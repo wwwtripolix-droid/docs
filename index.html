@@ -114,13 +114,13 @@
 <ol id="list"></ol>
 <p class="note"></p>
 <details class="about"><summary>حول التطبيق</summary>
-<p>قارئ الجوازات DOCS — الإصدار 1.4. يستخدم محرك Tesseract للتعرف على النصوص (رخصة Apache 2.0)، ونموذج MRZ من Doubango Telecom (رخصة BSD 3-Clause، حقوق النشر © 2019 DoubangoTelecom)، ومكتبة PDF.js من Mozilla (رخصة Apache 2.0)، وخط IBM Plex (رخصة SIL Open Font License).</p>
+<p>قارئ الجوازات DOCS — الإصدار 1.5. يستخدم محرك Tesseract للتعرف على النصوص (رخصة Apache 2.0)، ونموذج MRZ من Doubango Telecom (رخصة BSD 3-Clause، حقوق النشر © 2019 DoubangoTelecom)، ومكتبة PDF.js من Mozilla (رخصة Apache 2.0)، وخط IBM Plex (رخصة SIL Open Font License).</p>
 </details>
 </section>
 </div>
 
 <footer class="ft"><div class="wrap">
-<p class="dev" dir="ltr">DEV BY : <span dir="rtl">م.عبدالبارئ قيطون</span> · <span dir="rtl">الإصدار 1.4</span></p>
+<p class="dev" dir="ltr">DEV BY : <span dir="rtl">م.عبدالبارئ قيطون</span> · <span dir="rtl">الإصدار 1.5</span></p>
 <p>ملاحظة: هذه أداة مجانية، والهدف منها مساعدة موظفي الحجوزات.</p>
 <p class="warn">* يرجى التحقق من النتائج قبل الإصدار.</p>
 </div></footer>
@@ -241,19 +241,19 @@ function plan(){
     if(o.t==='ADT')for(const q of infs)if(!q.done&&q.x.adult===o.x){q.done=true;q.p=n;q.ad=o;q.x.pax=n;O.push(q)}
   }
   for(const q of infs)if(!q.done){q.orphan=true;q.p=0;O.push(q)}
-  O.forEach((o,k)=>{o.v=k+1});
+  let v=0;O.forEach(o=>{if(o.t!=='INF')o.v=++v});O.forEach(o=>{if(o.t==='INF')o.v=++v});
   return O;
 }
 function groupCmds(O){
   const A=[],V=[],W=[];
   for(const o of O){
-    const r=build(o.x.f,o.p);V.push(nmV(r));
+    const r=build(o.x.f,o.p);V[o.v-1]=nmV(r);
     if(o.t==='INF'){if(o.orphan)W.push(`الرضيع ${nameOf(o.x.f)} غير مرتبط ببالغ: اضغط «تعديل» واكتب في «رقم الراكب» رقم البالغ المرافق.`);continue}
     let s=nmItem(r);const ins=O.filter(q=>q.ad===o);
     if(ins.length){const ir=build(ins[0].x.f,o.p);s+=`(INF${ir.sur===r.sur?'':ir.sur}/${givOf(ir)}/${fmt(ir.dob)})`;if(ins.length>1)W.push(`للراكب P${o.p} أكثر من رضيع، ويُسمح برضيع واحد لكل بالغ.`)}
     A.push(s);
   }
-  return {a:A.length?'NM'+A.join(''):'',v:V.join('^'),w:W};
+  return {a:A.length?'NM'+A.join(''):'',v:V.map((x,k)=>k?x.replace(/^-1/,'-'):x).join('^'),w:W};
 }
 const NEED={sur:'اللقب',giv:'الاسم',num:'رقم الجواز',nat:'الجنسية',iss:'بلد الإصدار',sex:'الجنس',dob:'تاريخ الميلاد',exp:'تاريخ الانتهاء'};
 const FIELDS=['sur','giv','num','nat','iss','dob','exp','sex'];
@@ -406,7 +406,7 @@ $('add').addEventListener('click',()=>{
   clearForm();nextPax();$('th').hidden=true;update();
 });
 $('new').addEventListener('click',()=>{const was=editIdx>=0;setEdit(-1);clearForm();$('th').hidden=true;nextPax();st(was?'أُلغي التعديل.':'جاهز لجواز جديد.');update();window.scrollTo({top:0,behavior:'smooth'})});
-const allA=()=>plan().map(o=>amad(build(o.x.f,o.p))).join('\n'),allV=()=>plan().map(o=>vid(build(o.x.f,o.v))).join('\n');
+const allA=()=>plan().map(o=>amad(build(o.x.f,o.p))).join('\n'),allV=()=>plan().slice().sort((a,b)=>a.v-b.v).map(o=>vid(build(o.x.f,o.v))).join('\n');
 $('cpa').addEventListener('click',e=>copy(allA(),e.currentTarget));
 $('cpv').addEventListener('click',e=>copy(allV(),e.currentTarget));
 if(APP&&APP.share){$('shr').hidden=false;$('shr').addEventListener('click',()=>{try{const g=groupCmds(plan());APP.share('أسماء أماديوس:\n'+g.a+'\n\nأسماء فيديكوم:\n'+g.v+'\n\nDOCS أماديوس:\n'+allA()+'\n\nDOCS فيديكوم:\n'+allV())}catch(e){}})}
