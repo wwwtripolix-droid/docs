@@ -128,6 +128,13 @@ code{font-family:var(--mono);overflow-wrap:anywhere;word-break:break-all;unicode
 .opts input[type=text]:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px var(--teal-soft)}
 .opts .tg{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--ink)}
 .opts .tg input{width:20px;height:20px;accent-color:var(--teal)}
+.opts select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--inset);padding:6px 10px;font-size:16px;font-weight:600;direction:ltr}
+.opts select:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px var(--teal-soft)}
+.sub{font-size:13.5px;font-weight:600;color:var(--mute);margin:2px 0 8px}
+.outs+.sub{margin-top:16px}
+.grp{margin:10px 0 6px}
+.grp .miss{margin:10px 0 0}
+.grp .sub:last-child{margin:18px 0 0}
 .infh{flex-basis:100%;font-size:13.5px;color:var(--caution)}
 .outs{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:1180px){.outs{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>قارئ الجوازات DOCS</title>
-<meta name="claude:search" content="أداة تقرأ جوازات السفر من الكاميرا أو من صور وملفات PDF أو من جهاز قارئ الجوازات، وتحوّلها إلى أوامر SSR DOCS لأماديوس وفيديكوم. تقرأ عدة جوازات مرة واحدة وتضيفها إلى قائمة ركاب بأرقام الركاب، مع نسخ الكل. واجهة داكنة بلون غرافيت ولمسات فيروزية تشبه شاشات أنظمة تشغيل الطيران وأدوات APIS.">
+<meta name="claude:search" content="أداة تقرأ جوازات السفر من الكاميرا أو من صور وملفات PDF أو من جهاز قارئ الجوازات، وتحوّلها إلى أوامر إدخال الأسماء وSSR DOCS لأماديوس وفيديكوم، لراكب واحد أو لكل الركاب في خطوة واحدة. تقرأ عدة جوازات مرة واحدة وتضيفها إلى قائمة ركاب بأرقام الركاب، مع نسخ الكل. واجهة داكنة بلون غرافيت ولمسات فيروزية تشبه شاشات أنظمة تشغيل الطيران وأدوات APIS.">
 <meta name="description" content="قراءة جوازات السفر بالكاميرا أو الصور أو ملفات PDF أو جهاز القارئ، وتحويلها إلى أوامر DOCS لأماديوس وفيديكوم. القراءة تتم على جهازك.">
 <meta name="theme-color" content="#0E1116">
 <link rel="stylesheet" href="style.css">
@@ -70,14 +70,21 @@
 </form>
 
 <section class="panel" aria-labelledby="cmdT">
-<div class="ph"><h2 id="cmdT">أوامر DOCS</h2><p>انسخ والصق في النظام</p></div>
+<div class="ph"><h2 id="cmdT">الأوامر</h2><p>انسخ والصق في النظام</p></div>
 <div class="opts">
 <label>رمز شركة الطيران<input id="al" type="text" value="YY" maxlength="2" autocapitalize="characters"></label>
 <label>رقم الراكب P<input id="pax" type="text" value="1" inputmode="numeric" maxlength="2"></label>
 <label>رقم المقطع S<input id="seg" type="text" inputmode="numeric" maxlength="2" placeholder="اختياري"></label>
+<label>لقب الأنثى البالغة<select id="ft"><option value="MRS">MRS</option><option value="MS">MS</option></select></label>
 <label class="tg"><input type="checkbox" id="split">فصل الاسم الأوسط عن الاسم الأول</label>
 <p id="infh" class="infh" hidden>رضيع: اكتب في «رقم الراكب» رقم البالغ المرافق له، والجنس يُرسل MI أو FI.</p>
 </div>
+<h3 class="sub">إدخال الاسم</h3>
+<div class="outs">
+<div class="out"><div class="oh"><h3>أماديوس</h3><button class="cp" type="button" data-c="na">نسخ</button></div><code id="na" dir="ltr"></code></div>
+<div class="out"><div class="oh"><h3>فيديكوم</h3><button class="cp" type="button" data-c="nv">نسخ</button></div><code id="nv" dir="ltr"></code></div>
+</div>
+<h3 class="sub">DOCS</h3>
 <div class="outs">
 <div class="out"><div class="oh"><h3>أماديوس</h3><button class="cp" type="button" data-c="oa">نسخ</button></div><code id="oa" dir="ltr"></code></div>
 <div class="out"><div class="oh"><h3>فيديكوم</h3><button class="cp" type="button" data-c="ov">نسخ</button></div><code id="ov" dir="ltr"></code></div>
@@ -93,12 +100,21 @@
 
 <section class="s3 panel" aria-labelledby="lsT">
 <div class="lh"><h2 id="lsT">قائمة الركاب <span id="cnt"></span></h2>
-<div class="lb" id="lb" hidden><button type="button" id="cpa">نسخ الكل · أماديوس</button><button type="button" id="cpv">نسخ الكل · فيديكوم</button><button type="button" id="shr" hidden>مشاركة</button><button type="button" id="clr" class="clr">مسح القائمة</button></div></div>
+<div class="lb" id="lb" hidden><button type="button" id="cpa">نسخ DOCS الكل · أماديوس</button><button type="button" id="cpv">نسخ DOCS الكل · فيديكوم</button><button type="button" id="shr" hidden>مشاركة</button><button type="button" id="clr" class="clr">مسح القائمة</button></div></div>
+<div id="grp" class="grp" hidden>
+<h3 class="sub">إدخال أسماء كل الركاب في خطوة واحدة</h3>
+<div class="outs">
+<div class="out"><div class="oh"><h3>أماديوس</h3><button class="cp" type="button" data-c="ga">نسخ</button></div><code id="ga" dir="ltr"></code></div>
+<div class="out"><div class="oh"><h3>فيديكوم</h3><button class="cp" type="button" data-c="gv">نسخ</button></div><code id="gv" dir="ltr"></code></div>
+</div>
+<p id="gw" class="miss" hidden></p>
+<h3 class="sub">DOCS لكل راكب</h3>
+</div>
 <p id="empty" class="empty">لا يوجد ركاب بعد. امسح جوازاً ثم اضغط «أضف إلى قائمة الركاب»، أو اختر عدة صور أو ملفات PDF ليُضافوا تلقائياً.</p>
 <ol id="list"></ol>
 <p class="note"></p>
 <details class="about"><summary>حول التطبيق</summary>
-<p>قارئ الجوازات DOCS — الإصدار 1.3. يستخدم محرك Tesseract للتعرف على النصوص (رخصة Apache 2.0)، ونموذج MRZ من Doubango Telecom (رخصة BSD 3-Clause، حقوق النشر © 2019 DoubangoTelecom)، ومكتبة PDF.js من Mozilla (رخصة Apache 2.0)، وخط IBM Plex (رخصة SIL Open Font License).</p>
+<p>قارئ الجوازات DOCS — الإصدار 1.4. يستخدم محرك Tesseract للتعرف على النصوص (رخصة Apache 2.0)، ونموذج MRZ من Doubango Telecom (رخصة BSD 3-Clause، حقوق النشر © 2019 DoubangoTelecom)، ومكتبة PDF.js من Mozilla (رخصة Apache 2.0)، وخط IBM Plex (رخصة SIL Open Font License).</p>
 </details>
 </section>
 </div>
@@ -207,6 +223,38 @@ function build(f,pax){
 const parts=r=>{const p=['P',r.iss,r.num,r.nat,fmt(r.dob),r.sex,fmt(r.exp),r.sur,r.first];if(r.mid)p.push(r.mid);return p};
 const amad=r=>`SRDOCS ${r.al} HK1-${parts(r).join('-')}${r.seg?'/S'+r.seg:''}/P${r.pax}`;
 const vid=r=>`4-${r.pax}FDOCS/${parts(r).join('/')}`;
+/* name entries */
+const femT=()=>$('ft').value==='MS'?'MS':'MRS';
+const givOf=r=>r.first+(r.mid?' '+r.mid:'');
+function titleOf(r){const f=/^F/.test(r.sex),m=/^M/.test(r.sex);if(!f&&!m)return '';if(r.t==='ADT')return f?femT():'MR';return f?'MISS':'MSTR'}
+const p2=n=>String(Math.max(0,n|0)).padStart(2,'0');
+function nmItem(r){const t=titleOf(r);return `1${r.sur}/${givOf(r)}${t?' '+t:''}${r.t==='CHD'?`(CHD/${fmt(r.dob)})`:''}`}
+function nmA(r){return r.t==='INF'?`${r.pax}/(INF${r.sur}/${givOf(r)}/${fmt(r.dob)})`:'NM'+nmItem(r)}
+function nmV(r){const suf=r.t==='CHD'?'.CH'+p2(r.a):r.t==='INF'?'.IN'+p2(r.dob?monthsOld(r.dob):0):'';return `-1${r.sur}/${givOf(r)}${titleOf(r)}${suf}`}
+/* passenger order: Amadeus numbers count adults and children; an infant rides on its adult; Videcom counts everyone */
+function plan(){
+  const all=L.map((x,i)=>({x,i,t:typeOf(x.f.dob)}));
+  const main=all.filter(o=>o.t!=='INF').sort((a,b)=>a.x.pax-b.x.pax||a.i-b.i),infs=all.filter(o=>o.t==='INF'),O=[];
+  let n=0;
+  for(const o of main){
+    n++;o.p=n;o.x.pax=n;O.push(o);
+    if(o.t==='ADT')for(const q of infs)if(!q.done&&q.x.adult===o.x){q.done=true;q.p=n;q.ad=o;q.x.pax=n;O.push(q)}
+  }
+  for(const q of infs)if(!q.done){q.orphan=true;q.p=0;O.push(q)}
+  O.forEach((o,k)=>{o.v=k+1});
+  return O;
+}
+function groupCmds(O){
+  const A=[],V=[],W=[];
+  for(const o of O){
+    const r=build(o.x.f,o.p);V.push(nmV(r));
+    if(o.t==='INF'){if(o.orphan)W.push(`الرضيع ${nameOf(o.x.f)} غير مرتبط ببالغ: اضغط «تعديل» واكتب في «رقم الراكب» رقم البالغ المرافق.`);continue}
+    let s=nmItem(r);const ins=O.filter(q=>q.ad===o);
+    if(ins.length){const ir=build(ins[0].x.f,o.p);s+=`(INF${ir.sur===r.sur?'':ir.sur}/${givOf(ir)}/${fmt(ir.dob)})`;if(ins.length>1)W.push(`للراكب P${o.p} أكثر من رضيع، ويُسمح برضيع واحد لكل بالغ.`)}
+    A.push(s);
+  }
+  return {a:A.length?'NM'+A.join(''):'',v:V.join('^'),w:W};
+}
 const NEED={sur:'اللقب',giv:'الاسم',num:'رقم الجواز',nat:'الجنسية',iss:'بلد الإصدار',sex:'الجنس',dob:'تاريخ الميلاد',exp:'تاريخ الانتهاء'};
 const FIELDS=['sur','giv','num','nat','iss','dob','exp','sex'];
 
@@ -216,22 +264,34 @@ function clearForm(){for(const k of FIELDS.concat('mrz'))$(k).value='';P=null}
 const hasAny=()=>['sur','giv','num','dob','exp','mrz'].some(k=>$(k).value.trim());
 const nameOf=f=>(U(f.sur)||'؟')+'/'+(U(f.giv)||'؟');
 
+const lastAdult=()=>[...L].reverse().find(x=>typeOf(x.f.dob)==='ADT')||null;
 function autoPax(f){
-  if(typeOf(f.dob)==='INF'){const ad=[...L].reverse().find(x=>typeOf(x.f.dob)!=='INF');if(ad)return ad.pax}
-  const ps=L.filter(x=>typeOf(x.f.dob)!=='INF').map(x=>x.pax);return ps.length?Math.max(...ps)+1:1;
+  if(typeOf(f.dob)==='INF'){const ad=lastAdult();if(ad)return ad.pax}
+  const ps=L.filter(x=>typeOf(x.f.dob)!=='INF').map(x=>x.pax);return ps.length?Math.floor(Math.max(...ps))+1:1;
+}
+/* an item for the list: adults and children carry an order key; an infant is tied to its adult */
+function makeItem(f,pax,self){
+  if(typeOf(f.dob)==='INF'){
+    const O=plan(),hit=O.find(o=>o.t==='ADT'&&o.p===pax&&o.x!==self);
+    return {f,pax:hit?hit.p:pax,adult:hit?hit.x:null};
+  }
+  const keys=L.filter(x=>x!==self&&typeOf(x.f.dob)!=='INF').map(x=>x.pax);
+  if(self&&self.pax===pax&&typeOf(self.f.dob)!=='INF')return {f,pax};
+  return {f,pax:keys.includes(pax)?(self&&self.pax<pax?pax+0.5:pax-0.5):pax};
 }
 function nextPax(){$('pax').value=autoPax({dob:''})}
 const dupOf=(f,skip)=>f.num?L.findIndex((x,i)=>i!==skip&&x.f.num===f.num):-1;
 function addItem(f){
   const d=dupOf(f,-1);
   if(d>=0)return {dup:true,pax:L[d].pax};
+  if(typeOf(f.dob)==='INF'){const ad=lastAdult();L.push({f,pax:ad?ad.pax:0,adult:ad});return {dup:false,pax:ad?ad.pax:0}}
   const pax=autoPax(f);L.push({f,pax});return {dup:false,pax};
 }
 
 /* ---------- card ---------- */
 function update(){
   const f=formFields(),r=build(f,num2('pax')||1);
-  $('oa').textContent=amad(r);$('ov').textContent=vid(r);
+  const on=hasAny();$('oa').textContent=on?amad(r):'';$('ov').textContent=on?vid(r):'';$('na').textContent=on?nmA(r):'';$('nv').textContent=on?nmV(r):'';
   const n=r.a<2?Math.max(0,monthsOld(r.dob||'2000-01-01')):r.a,w=r.a<2?(n>=3&&n<=10?'أشهر':'شهر'):(n>=3&&n<=10?'سنوات':'سنة');
   $('pt').textContent=TYPES[r.t]+(r.dob?` · ${n} ${w}`:'');
   $('infh').hidden=r.t!=='INF';
@@ -285,6 +345,7 @@ $('mrz').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{
   const r=fromMrz();
   if(r&&'num' in r.chk){report(r);if(wedge&&goodChk(r.chk)&&r.sur){$('mrz').blur();try{APP&&APP.vibrate&&APP.vibrate(60)}catch(e){}}}
 },350)});
+$('ft').addEventListener('change',()=>{save();update();render()});
 for(const id of FIELDS.concat(['pax','seg','split','al']))$(id).addEventListener('input',()=>{
   if(id==='pax'||id==='seg'){const el=$(id),v=toLatin(el.value).replace(/\D/g,'');if(v!==el.value)el.value=v}
   if(id==='num'){const el=$(id),v=toLatin(el.value);if(v!==el.value)el.value=v}
@@ -293,8 +354,8 @@ for(const id of FIELDS.concat(['pax','seg','split','al']))$(id).addEventListener
 $('split').addEventListener('change',()=>{save();update();render()});
 $('al').addEventListener('change',save);
 $('dob').addEventListener('change',()=>{afterType();update()});
-function save(){try{localStorage.setItem('pdocs',JSON.stringify({al:$('al').value,split:$('split').checked}))}catch(e){}}
-try{const s=JSON.parse(localStorage.getItem('pdocs')||'null');if(s){if(s.al)$('al').value=s.al;$('split').checked=!!s.split}}catch(e){}
+function save(){try{localStorage.setItem('pdocs',JSON.stringify({al:$('al').value,split:$('split').checked,ft:$('ft').value}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('pdocs')||'null');if(s){if(s.al)$('al').value=s.al;$('split').checked=!!s.split;if(s.ft==='MS')$('ft').value='MS'}}catch(e){}
 
 async function copy(text,btn){
   const old=btn.textContent;let done=false;
@@ -308,13 +369,16 @@ document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',()=>copy(
 
 /* ---------- passenger list ---------- */
 function render(){
+  const O=plan();
   $('cnt').textContent=L.length?`(${L.length})`:'';
-  $('empty').hidden=!!L.length;$('lb').hidden=!L.length;
-  $('list').innerHTML=L.map((x,i)=>{
-    const r=build(x.f,x.pax),es=expState(x.f.exp),tags=[`<span class="tag">${esc(TYPES[r.t])}</span>`];
+  $('empty').hidden=!!L.length;$('lb').hidden=!L.length;$('grp').hidden=!L.length;
+  const g=groupCmds(O);$('ga').textContent=g.a;$('gv').textContent=g.v;$('gw').hidden=!g.w.length;$('gw').textContent=g.w.join(' ');
+  $('list').innerHTML=O.map(o=>{
+    const x=o.x,i=o.i,r=build(x.f,o.p),es=expState(x.f.exp),tags=[`<span class="tag">${esc(TYPES[r.t])}</span>`];
     if(!goodChk(x.f.chk))tags.push('<span class="tag w">راجع البيانات</span>');
+    if(o.orphan)tags.push('<span class="tag b">غير مرتبط ببالغ</span>');
     if(es==='x')tags.push('<span class="tag b">منتهي</span>');else if(es==='w')tags.push('<span class="tag w">أقل من 6 أشهر</span>');
-    return `<li class="${i===editIdx?'editing':''}"><div class="lr"><span class="px">P${r.pax}</span><b>${esc(r.sur)}/${esc(r.first)}${r.mid?' '+esc(r.mid):''}</b>${tags.join('')}<button type="button" class="ed" data-i="${i}">تعديل</button><button type="button" class="del" data-i="${i}">حذف</button></div><code dir="ltr">${esc(amad(r))}</code><code dir="ltr">${esc(vid(r))}</code></li>`;
+    return `<li class="${i===editIdx?'editing':''}"><div class="lr"><span class="px">P${o.orphan?'?':r.pax}</span><b>${esc(r.sur)}/${esc(r.first)}${r.mid?' '+esc(r.mid):''}</b>${tags.join('')}<button type="button" class="ed" data-i="${i}">تعديل</button><button type="button" class="del" data-i="${i}">حذف</button></div><code dir="ltr">${esc(amad(r))}</code><code dir="ltr">${esc(vid(build(x.f,o.v)))}</code></li>`;
   }).join('');
 }
 let undoT=null,undoData=null;
@@ -333,19 +397,19 @@ $('add').addEventListener('click',()=>{
   const f=formFields(),pax=num2('pax')||1;
   if(editIdx>=0){
     const d=dupOf(f,editIdx);if(d>=0){st(`رقم الجواز هذا موجود في القائمة للراكب P${L[d].pax}.`,'bad');return}
-    lock();L[editIdx]={f,pax};const p=pax;setEdit(-1);clearForm();nextPax();$('th').hidden=true;update();render();st(`حُفظ تعديل الراكب P${p}.`,'ok');return;
+    lock();L[editIdx]=makeItem(f,pax,L[editIdx]);const p=pax;setEdit(-1);clearForm();nextPax();$('th').hidden=true;update();render();st(`حُفظ تعديل الراكب P${p}.`,'ok');return;
   }
   const d=dupOf(f,-1);
   if(d>=0){st(`هذا الجواز موجود في القائمة للراكب P${L[d].pax}.`,'bad');return}
-  lock();L.push({f,pax});render();
+  lock();L.push(makeItem(f,pax,null));render();
   st(`أُضيف الراكب P${pax}. امسح الجواز التالي.`,'ok');
   clearForm();nextPax();$('th').hidden=true;update();
 });
 $('new').addEventListener('click',()=>{const was=editIdx>=0;setEdit(-1);clearForm();$('th').hidden=true;nextPax();st(was?'أُلغي التعديل.':'جاهز لجواز جديد.');update();window.scrollTo({top:0,behavior:'smooth'})});
-const allA=()=>L.map(x=>amad(build(x.f,x.pax))).join('\n'),allV=()=>L.map(x=>vid(build(x.f,x.pax))).join('\n');
+const allA=()=>plan().map(o=>amad(build(o.x.f,o.p))).join('\n'),allV=()=>plan().map(o=>vid(build(o.x.f,o.v))).join('\n');
 $('cpa').addEventListener('click',e=>copy(allA(),e.currentTarget));
 $('cpv').addEventListener('click',e=>copy(allV(),e.currentTarget));
-if(APP&&APP.share){$('shr').hidden=false;$('shr').addEventListener('click',()=>{try{APP.share('أماديوس:\n'+allA()+'\n\nفيديكوم:\n'+allV())}catch(e){}})}
+if(APP&&APP.share){$('shr').hidden=false;$('shr').addEventListener('click',()=>{try{const g=groupCmds(plan());APP.share('أسماء أماديوس:\n'+g.a+'\n\nأسماء فيديكوم:\n'+g.v+'\n\nDOCS أماديوس:\n'+allA()+'\n\nDOCS فيديكوم:\n'+allV())}catch(e){}})}
 $('clr').addEventListener('click',()=>{const items=L.slice();L=[];setEdit(-1);render();nextPax();update();offerUndo(`مُسحت القائمة (${items.length})`,{at:0,items})});
 
 /* ---------- engines ---------- */
