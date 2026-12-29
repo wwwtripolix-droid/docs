@@ -142,6 +142,7 @@ code{font-family:var(--mono);overflow-wrap:anywhere;word-break:break-all;unicode
 .oh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line);background:var(--raise)}
 .oh h3{font-size:15px;font-weight:600;padding-inline-start:4px}
 .out code{display:block;direction:ltr;text-align:left;font-size:15.5px;line-height:1.6;padding:12px 14px;min-height:52px;color:var(--ink);user-select:all;-webkit-user-select:all}
+.out code:empty::before{content:attr(data-hint);color:var(--dim);font-family:var(--sans);font-size:14px;direction:rtl;display:block;text-align:right}
 .cp{background:var(--teal-soft);color:var(--teal-text);min-height:38px;min-width:84px;font-size:14px}
 .cp:hover{background:rgba(25,195,177,.22)}
 .miss{margin-top:12px;font-size:14px;color:var(--coral)}

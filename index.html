@@ -81,13 +81,13 @@
 </div>
 <h3 class="sub">إدخال الاسم</h3>
 <div class="outs">
-<div class="out"><div class="oh"><h3>أماديوس</h3><button class="cp" type="button" data-c="na">نسخ</button></div><code id="na" dir="ltr"></code></div>
-<div class="out"><div class="oh"><h3>فيديكوم</h3><button class="cp" type="button" data-c="nv">نسخ</button></div><code id="nv" dir="ltr"></code></div>
+<div class="out"><div class="oh"><h3>أماديوس</h3><button class="cp" type="button" data-c="na">نسخ</button></div><code id="na" dir="ltr" data-hint="يظهر هنا أمر إدخال الاسم بعد قراءة الجواز"></code></div>
+<div class="out"><div class="oh"><h3>فيديكوم</h3><button class="cp" type="button" data-c="nv">نسخ</button></div><code id="nv" dir="ltr" data-hint="يظهر هنا أمر إدخال الاسم بعد قراءة الجواز"></code></div>
 </div>
 <h3 class="sub">DOCS</h3>
 <div class="outs">
-<div class="out"><div class="oh"><h3>أماديوس</h3><button class="cp" type="button" data-c="oa">نسخ</button></div><code id="oa" dir="ltr"></code></div>
-<div class="out"><div class="oh"><h3>فيديكوم</h3><button class="cp" type="button" data-c="ov">نسخ</button></div><code id="ov" dir="ltr"></code></div>
+<div class="out"><div class="oh"><h3>أماديوس</h3><button class="cp" type="button" data-c="oa">نسخ</button></div><code id="oa" dir="ltr" data-hint="يظهر هنا أمر DOCS بعد قراءة الجواز"></code></div>
+<div class="out"><div class="oh"><h3>فيديكوم</h3><button class="cp" type="button" data-c="ov">نسخ</button></div><code id="ov" dir="ltr" data-hint="يظهر هنا أمر DOCS بعد قراءة الجواز"></code></div>
 </div>
 <p id="miss" class="miss" hidden></p>
 <div class="acts">
@@ -101,11 +101,11 @@
 <section class="s3 panel" aria-labelledby="lsT">
 <div class="lh"><h2 id="lsT">قائمة الركاب <span id="cnt"></span></h2>
 <div class="lb" id="lb" hidden><button type="button" id="cpa">نسخ DOCS الكل · أماديوس</button><button type="button" id="cpv">نسخ DOCS الكل · فيديكوم</button><button type="button" id="shr" hidden>مشاركة</button><button type="button" id="clr" class="clr">مسح القائمة</button></div></div>
-<div id="grp" class="grp" hidden>
+<div id="grp" class="grp">
 <h3 class="sub">إدخال أسماء كل الركاب في خطوة واحدة</h3>
 <div class="outs">
-<div class="out"><div class="oh"><h3>أماديوس</h3><button class="cp" type="button" data-c="ga">نسخ</button></div><code id="ga" dir="ltr"></code></div>
-<div class="out"><div class="oh"><h3>فيديكوم</h3><button class="cp" type="button" data-c="gv">نسخ</button></div><code id="gv" dir="ltr"></code></div>
+<div class="out"><div class="oh"><h3>أماديوس</h3><button class="cp" type="button" data-c="ga">نسخ</button></div><code id="ga" dir="ltr" data-hint="أضف الركاب إلى القائمة، فتظهر أسماؤهم كلها هنا في إدخال واحد"></code></div>
+<div class="out"><div class="oh"><h3>فيديكوم</h3><button class="cp" type="button" data-c="gv">نسخ</button></div><code id="gv" dir="ltr" data-hint="أضف الركاب إلى القائمة، فتظهر أسماؤهم كلها هنا في إدخال واحد"></code></div>
 </div>
 <p id="gw" class="miss" hidden></p>
 <h3 class="sub">DOCS لكل راكب</h3>
@@ -120,7 +120,7 @@
 </div>
 
 <footer class="ft"><div class="wrap">
-<p class="dev" dir="ltr">DEV BY : <span dir="rtl">م.عبدالبارئ قيطون</span></p>
+<p class="dev" dir="ltr">DEV BY : <span dir="rtl">م.عبدالبارئ قيطون</span> · <span dir="rtl">الإصدار 1.4</span></p>
 <p>ملاحظة: هذه أداة مجانية، والهدف منها مساعدة موظفي الحجوزات.</p>
 <p class="warn">* يرجى التحقق من النتائج قبل الإصدار.</p>
 </div></footer>
@@ -371,7 +371,7 @@ document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',()=>copy(
 function render(){
   const O=plan();
   $('cnt').textContent=L.length?`(${L.length})`:'';
-  $('empty').hidden=!!L.length;$('lb').hidden=!L.length;$('grp').hidden=!L.length;
+  $('empty').hidden=!!L.length;$('lb').hidden=!L.length;
   const g=groupCmds(O);$('ga').textContent=g.a;$('gv').textContent=g.v;$('gw').hidden=!g.w.length;$('gw').textContent=g.w.join(' ');
   $('list').innerHTML=O.map(o=>{
     const x=o.x,i=o.i,r=build(x.f,o.p),es=expState(x.f.exp),tags=[`<span class="tag">${esc(TYPES[r.t])}</span>`];
@@ -699,7 +699,11 @@ const NOTE={
 };
 document.querySelector('.note').textContent=DESK?NOTE.desk:APP?NOTE.app:CLAUDE?NOTE.ai:NOTE.web;
 if(WEB){
-  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+    const had=!!navigator.serviceWorker.controller;let reloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded&&!L.length&&!hasAny()){reloaded=true;location.reload()}});
+    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+  }
   window.addEventListener('popstate',()=>{if(!$('scanner').hidden){closeScanner();if(!contAdded)st('أُلغي المسح.')}});
 }
 nextPax();update();render();

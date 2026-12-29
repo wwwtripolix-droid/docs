@@ -1,6 +1,8 @@
-/* Offline support: keeps the reader working without internet after the first visit. */
-const CACHE = 'pdocs-v5';
-const CORE = ['./', './index.html', './ocr.js', './mrz.traineddata', './manifest.webmanifest', './icon-192.png', './icon-512.png', './pdf.min.js', './pdf.worker.min.js', './style.css',
+/* Offline support. Page and code files: newest from the network first, saved copy when offline.
+   Large engine files (OCR engine, model, PDF library, fonts): saved copy first. */
+const CACHE = 'pdocs-v6';
+const SHELL = ['./', './index.html', './style.css', './ocr.js', './manifest.webmanifest'];
+const HEAVY = ['./mrz.traineddata', './pdf.min.js', './pdf.worker.min.js', './icon-192.png', './icon-512.png',
   './fonts/plex-arabic-ar-400.woff2', './fonts/plex-arabic-ar-600.woff2', './fonts/plex-arabic-ar-700.woff2',
   './fonts/plex-arabic-la-400.woff2', './fonts/plex-arabic-la-600.woff2', './fonts/plex-arabic-la-700.woff2',
   './fonts/plex-mono-400.woff2', './fonts/plex-mono-600.woff2'];
@@ -11,8 +13,8 @@ function simd() {
 }
 
 self.addEventListener('install', (e) => {
-  const files = CORE.concat([simd() ? './core.js' : './core-nosimd.js']);
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(files)).then(() => self.skipWaiting()));
+  const files = SHELL.concat(HEAVY, [simd() ? './core.js' : './core-nosimd.js']);
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(files.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -23,19 +25,20 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+const heavy = (url) => /\.(woff2|traineddata|png)$|\/core(-nosimd)?\.js$|\/pdf(\.worker)?\.min\.js$/.test(url.pathname);
+
 self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => {
-      if (hit) return hit;
-      return fetch(req).then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
-        }
-        return res;
-      });
-    })
-  );
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (heavy(url)) {
+    e.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req).then((res) => {
+      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+      return res;
+    })));
+    return;
+  }
+  e.respondWith(fetch(req, { cache: 'no-cache' }).then((res) => {
+    if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+    return res;
+  }).catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || caches.match('./index.html'))));
 });
